@@ -5,7 +5,7 @@ summary: Send a message to Will Jobs.
 ---
 <div class="index-page">
   <h1>{{ title }}</h1>
-  <form class="contact-form" id="contact-form" action="https://formspree.io/f/xbgywyby" method="post">
+  <form class="contact-form" id="contact-form" action="https://formspree.io/f/xbgywyby" method="post" rel="noopener">
     <div class="contact-field">
       <label for="contact-name">Name</label>
       <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
@@ -29,7 +29,7 @@ summary: Send a message to Will Jobs.
       <button type="submit" id="contact-send">Send message</button>
       <p role="status" id="contact-status"></p>
       <p class="contact-error" role="alert" id="contact-error"></p>
-      <button type="submit" id="contact-verify" hidden>Continue to verification</button>
+      <button type="submit" id="contact-verify" formtarget="_blank" hidden>Open verification in a new tab</button>
     </div>
   </form>
 </div>

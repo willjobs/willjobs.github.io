@@ -40,7 +40,7 @@ async function displayResult(response) {
     return;
   }
   if (needsVerification) {
-    alert.textContent = 'Complete the spam check on the form provider’s site to send your message.';
+    alert.textContent = 'A spam check is required. Your entries will stay here while you verify in a new tab.';
     verify.hidden = false;
     return;
   }
@@ -64,8 +64,11 @@ async function displayResult(response) {
 }
 
 form.addEventListener('submit', async (event) => {
-  // Native POST lets visitors complete the provider’s CAPTCHA when required.
-  if (event.submitter === verify) return;
+  if (event.submitter === verify) {
+    alert.textContent = '';
+    status.textContent = 'Finish the spam check in the new tab. When that tab confirms submission, you can close it.';
+    return;
+  }
   event.preventDefault();
   if (send.disabled) return;
 
