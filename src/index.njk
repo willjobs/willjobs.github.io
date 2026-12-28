@@ -6,7 +6,7 @@ layout: layouts/base.njk
   <p>{{ site.description }}</p>
   <ul class="plain-list inline-links">
     {% for contact in site.contacts %}
-    <li><a href="{{ contact.url }}">{{ contact.label }}{% if contact.label != 'Email' %} <span class="external-mark" aria-hidden="true"></span><span class="sr-only"> (external site)</span>{% endif %}</a></li>
+    <li><a href="{{ contact.url }}">{{ contact.label }} <span class="external-mark" aria-hidden="true"></span><span class="sr-only"> (external site)</span></a></li>
     {% endfor %}
   </ul>
 </section>
