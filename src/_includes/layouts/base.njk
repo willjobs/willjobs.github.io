@@ -22,8 +22,9 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  {% if page.url != '/' %}
   <header class="site-header shell">
-    <a class="wordmark" href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+    <a class="wordmark" href="/">Home</a>
     <nav aria-label="Main">
       <a href="/projects/"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
       <a href="/writing/"{% if page.url == '/writing/' %} aria-current="page"{% endif %}>Writing</a>
@@ -31,6 +32,7 @@
       <a href="/contact/"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
     </nav>
   </header>
+  {% endif %}
   <main id="main" class="shell" tabindex="-1">
     {{ content | safe }}
   </main>

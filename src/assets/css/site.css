@@ -131,7 +131,7 @@ img { max-inline-size: 100%; block-size: auto; }
   margin-block-end: .75rem;
 }
 
-.intro p { max-inline-size: 47rem; font-size: clamp(1.05rem, 2.2vw, 1.2rem); }
+.intro p { font-size: clamp(1.05rem, 2.2vw, 1.2rem); }
 .intro .inline-links { margin-block-start: .3rem; font-size: .875rem; }
 /* Draw the external arrow without depending on an installed symbol font. */
 .external-mark {
@@ -159,9 +159,7 @@ img { max-inline-size: 100%; block-size: auto; }
   padding-block-start: 1.35rem;
 }
 
-.home-columns--single { grid-template-columns: minmax(0, 38rem); }
 .home-columns > section:first-child { padding-inline-end: 1.15rem; }
-.home-columns--single > section:first-child { padding-inline-end: 0; }
 
 .home-writing {
   padding-inline-start: 1.15rem;
@@ -169,16 +167,12 @@ img { max-inline-size: 100%; block-size: auto; }
 }
 
 .section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: .25rem 1rem;
   margin-block-end: .65rem;
+  font-size: 1.37rem;
+  letter-spacing: -.035em;
 }
 
-.section-heading h2 { font-size: 1.37rem; letter-spacing: -.035em; }
 .small-link { font-size: .8rem; text-decoration: none; }
-.section-heading .small-link { padding-block: .3rem; text-align: end; }
 
 .project-list { display: grid; gap: .5rem; }
 
