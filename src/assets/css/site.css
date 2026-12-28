@@ -261,7 +261,7 @@ img { max-inline-size: 100%; block-size: auto; }
   cursor: pointer;
 }
 .contact-actions button:disabled { opacity: .65; cursor: wait; }
-.contact-actions #contact-verify { margin-block-start: .65rem; }
+#contact-turnstile { margin-block-end: -1rem; }
 .contact-actions p:not(:empty) { margin-block-start: .6rem; }
 .contact-error { color: var(--error); font-size: .875rem; }
 

@@ -1,10 +1,49 @@
 const form = document.querySelector('#contact-form');
 const send = document.querySelector('#contact-send');
-const verify = document.querySelector('#contact-verify');
+const turnstileContainer = document.querySelector('#contact-turnstile');
 const status = document.querySelector('#contact-status');
 const alert = document.querySelector('#contact-error');
 const fields = [...form.querySelectorAll('[required]')];
-const captcha = /captcha|human verification/i;
+const captcha = /captcha|turnstile|human verification/i;
+let widget;
+let verificationError = '';
+
+function resetVerification() {
+  if (widget !== undefined) window.turnstile.reset(widget);
+}
+
+function loadVerification() {
+  const script = document.createElement('script');
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=renderContactTurnstile';
+  script.async = true;
+  const showError = (code) => {
+    verificationError = String(code) === '110200'
+      ? 'The spam check is unavailable on this site address.'
+      : 'The spam check couldn’t load. Check whether your browser blocked it.';
+    alert.textContent = verificationError;
+  };
+  script.addEventListener('error', () => showError());
+  window.renderContactTurnstile = () => {
+    widget = window.turnstile.render(turnstileContainer, {
+      sitekey: turnstileContainer.dataset.sitekey,
+      size: turnstileContainer.clientWidth < 300 ? 'compact' : 'flexible',
+      theme: 'auto',
+      appearance: 'interaction-only',
+      callback: () => {
+        const previousError = verificationError;
+        verificationError = '';
+        if (previousError && alert.textContent === previousError) alert.textContent = '';
+        if (alert.dataset.verification === 'waiting') {
+          alert.textContent = '';
+          delete alert.dataset.verification;
+          status.textContent = 'Spam check complete. You can send your message.';
+        }
+      },
+      'error-callback': showError,
+    });
+  };
+  document.head.append(script);
+}
 
 function setFieldError(field, message = '') {
   document.getElementById(field.getAttribute('aria-describedby')).textContent = message;
@@ -40,8 +79,7 @@ async function displayResult(response) {
     return;
   }
   if (needsVerification) {
-    alert.textContent = 'A spam check is required. Your entries will stay here while you verify in a new tab.';
-    verify.hidden = false;
+    alert.textContent = 'The spam check was rejected. Please try sending again once verification is ready.';
     return;
   }
   if (response.ok && !result?.error && !errors.length
@@ -64,17 +102,12 @@ async function displayResult(response) {
 }
 
 form.addEventListener('submit', async (event) => {
-  if (event.submitter === verify) {
-    alert.textContent = '';
-    status.textContent = 'Finish the spam check in the new tab. When that tab confirms submission, you can close it.';
-    return;
-  }
   event.preventDefault();
   if (send.disabled) return;
 
   status.textContent = '';
   alert.textContent = '';
-  verify.hidden = true;
+  delete alert.dataset.verification;
   const emptyFields = fields.filter(({ value }) => !value.trim());
   if (emptyFields.length) {
     for (const field of emptyFields) setFieldError(field, 'Please fill out this field.');
@@ -83,7 +116,19 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
+  const responseToken = widget === undefined ? '' : window.turnstile.getResponse(widget);
+  if (!responseToken) {
+    if (verificationError) {
+      alert.textContent = verificationError;
+    } else {
+      alert.dataset.verification = 'waiting';
+      alert.textContent = 'Wait for the spam check to complete, then send your message again.';
+    }
+    return;
+  }
+
   const body = new FormData(form);
+  body.set('cf-turnstile-response', responseToken);
   send.disabled = true;
   for (const field of fields) field.readOnly = true;
   status.textContent = 'Sending…';
@@ -104,6 +149,10 @@ form.addEventListener('submit', async (event) => {
   } finally {
     send.disabled = false;
     for (const field of fields) field.readOnly = false;
+    resetVerification();
   }
   firstInvalid?.focus();
 });
+
+send.disabled = false;
+loadVerification();
