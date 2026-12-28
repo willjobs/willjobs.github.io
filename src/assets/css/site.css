@@ -5,6 +5,7 @@
   --text: #272b26;
   --muted: #515951;
   --accent: #285b46;
+  --error: #9e352c;
   --rule: #d8dcd3;
   --code: #edf0e9;
   --code-keyword: #395486;
@@ -24,6 +25,7 @@
     --text: #edf0e8;
     --muted: #b9c1b8;
     --accent: #a0d0b5;
+    --error: #ffb2a7;
     --rule: #414a40;
     --code: #2a3129;
     --code-keyword: #b4caff;
@@ -229,22 +231,39 @@ img { max-inline-size: 100%; block-size: auto; }
 }
 .index-page h1 { font-size: clamp(2rem, 4vw, 2.65rem); margin-block-end: 1.5rem; }
 
-.contact-form iframe {
-  display: block;
+.contact-form { display: grid; gap: 1rem; }
+.contact-field { display: grid; gap: .35rem; }
+.contact-field label { font-size: .9rem; font-weight: 650; }
+.contact-field :is(input, textarea) {
   width: 100%;
-  border: 0;
+  min-block-size: 2.75rem;
+  padding: .6rem .75rem;
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
 }
-
-.contact-fallback { margin-block-start: 1rem; font-size: .875rem; }
-
-@media (prefers-color-scheme: dark) {
-  /* The embedded form uses a light color scheme with dark text. */
-  .contact-form {
-    background: #f8f8f3;
-    border-radius: .45rem;
-    padding: 1rem;
-  }
+.contact-field textarea { resize: vertical; }
+.contact-field [aria-invalid="true"] { border-color: var(--error); }
+.contact-form :is(button, input, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
+.contact-actions button {
+  min-block-size: 2.75rem;
+  padding: .55rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: .35rem;
+  background: var(--accent);
+  color: var(--paper);
+  font: 650 .9rem/1.4 var(--sans);
+  cursor: pointer;
+}
+.contact-actions button:disabled { opacity: .65; cursor: wait; }
+.contact-actions #contact-verify { margin-block-start: .65rem; }
+.contact-actions p:not(:empty) { margin-block-start: .6rem; }
+.contact-error { color: var(--error); font-size: .875rem; }
 
 .project-list--index .project-card { grid-template-columns: clamp(4.3rem, 14vw, 8rem) minmax(0, 1fr); }
 .project-list--index .project-card--text { grid-template-columns: minmax(0, 1fr); }

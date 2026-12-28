@@ -5,13 +5,32 @@ summary: Send a message to Will Jobs.
 ---
 <div class="index-page">
   <h1>{{ title }}</h1>
-  <div class="contact-form">
-    <iframe
-      data-tally-src="https://tally.so/embed/yXx4rp?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
-      loading="lazy"
-      height="100"
-      title="Contact Me"></iframe>
-  </div>
-  <p class="contact-fallback"><a href="https://tally.so/r/yXx4rp">Open the contact form on Tally</a></p>
+  <form class="contact-form" id="contact-form" action="https://formspree.io/f/xbgywyby" method="post">
+    <div class="contact-field">
+      <label for="contact-name">Name</label>
+      <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
+      <p class="contact-error" id="contact-name-error"></p>
+    </div>
+    <div class="contact-field">
+      <label for="contact-email">Email</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error">
+      <p class="contact-error" id="contact-email-error"></p>
+    </div>
+    <div class="contact-field">
+      <label for="contact-message">Message</label>
+      <textarea id="contact-message" name="message" rows="6" required aria-describedby="contact-message-error"></textarea>
+      <p class="contact-error" id="contact-message-error"></p>
+    </div>
+    <div hidden>
+      <label for="contact-website">Leave this field empty</label>
+      <input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="contact-actions">
+      <button type="submit" id="contact-send">Send message</button>
+      <p role="status" id="contact-status"></p>
+      <p class="contact-error" role="alert" id="contact-error"></p>
+      <button type="submit" id="contact-verify" hidden>Continue to verification</button>
+    </div>
+  </form>
 </div>
-<script src="https://tally.so/widgets/embed.js" defer></script>
+<script type="module" src="/assets/js/contact.js"></script>
