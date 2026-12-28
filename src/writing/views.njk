@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.writingViews
+  size: 1
+  alias: view
+  addAllPagesToCollections: true
+permalink: "{{ view.path }}"
+eleventyComputed:
+  title: "{{ view.label }}"
+  summary: "Writing by Will Jobs filed under {{ view.label }}."
+---
+<div class="index-page">
+  <a class="back-link" href="/writing/">← All writing</a>
+  <h1>{{ view.label }}</h1>
+  {% include "components/writing-filters.njk" %}
+  {% set entries = view.entries %}
+  {% include "components/entry-list.njk" %}
+</div>

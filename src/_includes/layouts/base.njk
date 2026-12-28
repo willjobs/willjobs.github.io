@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% if title and title != site.name %}{{ title }} · {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ summary or site.description }}">
+  {% if canonical != false %}
+  <link rel="canonical" href="{{ page.url | absoluteUrl }}">
+  <meta property="og:url" content="{{ page.url | absoluteUrl }}">
+  {% endif %}
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ summary or site.description }}">
+  <meta property="og:type" content="{{ 'article' if section == 'writing' and type else 'website' }}">
+  {% if image %}
+  <meta property="og:image" content="{{ image | absoluteUrl }}">
+  <meta property="og:image:alt" content="{{ image_alt }}">
+  {% endif %}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }} — Writing" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="wordmark" href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>willjobs.com</a>
+    <nav aria-label="Main">
+      <a href="/projects/"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
+      <a href="/writing/"{% if page.url == '/writing/' %} aria-current="page"{% endif %}>Writing</a>
+      <a href="/resume/">Résumé</a>
+    </nav>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer shell">
+    <span>© {{ site.name }}</span>
+    <ul class="plain-list inline-links">
+      <li><a href="{{ site.contacts[0].url }}">GitHub</a></li>
+      <li><a href="/feed.xml">RSS</a></li>
+      <li><a href="{{ site.contacts[2].url }}">Email</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

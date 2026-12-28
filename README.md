@@ -1,0 +1,24 @@
+# willjobs.com
+
+The site uses Eleventy, Nunjucks, Markdown, and plain CSS. It builds to static files for GitHub Pages. Use Node.js 22 or newer.
+
+```sh
+npm ci
+npm run dev
+npm run build
+```
+
+Choose the address printed by the development server for a local preview. The production build goes to `_site/`. This branch is ready for preview and has no deployment workflow. The existing GitHub Pages settings still publish from the production branch.
+
+## Edit content
+
+- **Projects** live in `src/projects/items/`. Use one Markdown file per project with `title`, stable `slug`, external `url`, `description`, integer `order`, and `featured`. If supplied, `image` points to a file under `/images/` and `image_alt` describes it or is empty when the thumbnail is decorative. Featured projects appear on the home page.
+- **Articles and notes** live in `src/posts/`. Set `title`, stable `slug`, a date in ISO format, and optionally `summary` and `topics` (a list of displayed names). Use `type: note` for short notes. Markdown supports code fences, tables, blockquotes, and images. An HTML `figure` with `figcaption` works for images with captions. Posts with four or more level-two headings get an outline.
+- **Links** live in `src/links/` and use the same metadata plus the destination `url` and optional `source`. Commentary is optional. The feed and archive use one collection for both articles and links. On the site, link titles go to the external source and the separate permalink opens any commentary.
+- **Permalinks** use `/writing/<slug>/`. Leave the slug alone when editing a title. `draft: true` keeps a post out of generated pages, archives, the sitemap, and RSS, but a public Git repository still exposes source files and committed media.
+- **Media** live in `src/images/`; reference them by their public `/images/` paths. Project thumbnails were cropped from the live projects. The 2021 grad-school series comes from the [Public Comments Project](https://github.com/willjobs/public-comments-project/tree/main/blogposts). It uses the first commit containing those posts as the archive sort date and displays the year because individual publication dates are unknown. Part numbers break the archive sort tie. Article text and illustrations came from the source posts. Navigation, section anchors, and image paths were adapted for this site.
+- **Résumé** is the public HTML in `src/resume/index.html`. Open it directly from the checkout or visit `/resume/`, then use Chrome’s Print → Save as PDF. Keep any version with a phone number outside this public checkout.
+
+## Existing routes
+
+The five featured project links go directly to their existing deployments. `/blog/` is separately hosted. Existing root-level legacy pages are copied into the static build alongside the site’s `CNAME`, favicon, and verification file.

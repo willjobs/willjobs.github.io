@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+---
+<section class="intro" aria-labelledby="name">
+  <h1 id="name">{{ site.name }}</h1>
+  <p>{{ site.description }}</p>
+  <ul class="plain-list inline-links">
+    {% for contact in site.contacts %}
+    <li><a href="{{ contact.url }}">{{ contact.label }}{% if contact.label != 'Email' %} <span class="external-mark" aria-hidden="true"></span><span class="sr-only"> (external site)</span>{% endif %}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% set entries = collections.writing | recentWriting %}
+<div class="home-columns{% if not entries.length %} home-columns--single{% endif %}">
+  <section aria-labelledby="home-projects">
+    <div class="section-heading">
+      <h2 id="home-projects">Projects</h2>
+      <a class="small-link" href="/projects/">All projects <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="plain-list project-list">
+      {% for project in collections.projects | featuredProjects %}
+      {% include "components/project-card.njk" %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% if entries.length %}
+  <section class="home-writing" aria-labelledby="home-writing">
+    <div class="section-heading">
+      <h2 id="home-writing">Writing</h2>
+      <a class="small-link" href="/writing/">Archive <span aria-hidden="true">→</span></a>
+    </div>
+    {% set entryLevel = 3 %}
+    {% include "components/entry-list.njk" %}
+  </section>
+  {% endif %}
+</div>

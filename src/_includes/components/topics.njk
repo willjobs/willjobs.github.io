@@ -1,0 +1,7 @@
+{% if topics.length %}
+<ul class="plain-list topic-list" aria-label="Topics">
+  {% for topic in topics %}
+  <li><a href="{{ topic | topicPath }}">{{ topic }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}

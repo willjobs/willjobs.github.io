@@ -1,0 +1,7 @@
+{% if collections.writingViews | hasWritingFilters %}
+<nav class="writing-filters" aria-label="Writing filters">
+  <a href="/writing/"{% if page.url == '/writing/' %} aria-current="page"{% endif %}>All</a>
+  <a href="/writing/articles/"{% if page.url == '/writing/articles/' %} aria-current="page"{% endif %}>Articles and notes</a>
+  <a href="/writing/links/"{% if page.url == '/writing/links/' %} aria-current="page"{% endif %}>Links</a>
+</nav>
+{% endif %}

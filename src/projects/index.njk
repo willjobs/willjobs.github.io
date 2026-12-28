@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+title: Projects
+summary: Tools, experiments, and games by Will Jobs.
+---
+<div class="index-page">
+  <h1>{{ title }}</h1>
+  <ul class="plain-list project-list project-list--index">
+    {% set projectLevel = 2 %}
+    {% for project in collections.projects %}
+    {% include "components/project-card.njk" %}
+    {% endfor %}
+  </ul>
+</div>

@@ -1,0 +1,10 @@
+{
+  "name": "Will Jobs",
+  "url": "https://willjobs.com",
+  "description": "I'm a staff data scientist and software developer. Outside of work, I enjoy running and improv comedy.",
+  "contacts": [
+    { "label": "GitHub", "url": "https://github.com/willjobs" },
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/willjobs" },
+    { "label": "Email", "url": "mailto:jobs@willjobs.com" }
+  ]
+}
