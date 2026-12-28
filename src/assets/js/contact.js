@@ -7,6 +7,7 @@ const fields = [...form.querySelectorAll('[required]')];
 const captcha = /captcha|turnstile|human verification/i;
 let widget;
 let verificationError = '';
+let messageSent = false;
 
 function resetVerification() {
   if (widget !== undefined) window.turnstile.reset(widget);
@@ -17,6 +18,7 @@ function loadVerification() {
   script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=renderContactTurnstile';
   script.async = true;
   const showError = (code) => {
+    if (messageSent) return;
     verificationError = String(code) === '110200'
       ? 'The spam check is unavailable on this site address.'
       : 'The spam check couldn’t load. Check whether your browser blocked it.';
@@ -30,6 +32,7 @@ function loadVerification() {
       theme: 'auto',
       appearance: 'interaction-only',
       callback: () => {
+        if (messageSent) return;
         const previousError = verificationError;
         verificationError = '';
         if (previousError && alert.textContent === previousError) alert.textContent = '';
@@ -56,9 +59,17 @@ form.addEventListener('invalid', ({ target }) => {
   setFieldError(target, target.validationMessage);
 }, true);
 
+function startAnotherMessage() {
+  if (!messageSent) return;
+  messageSent = false;
+  resetVerification();
+}
+
 form.addEventListener('input', ({ target }) => {
-  if (fields.includes(target)) setFieldError(target);
+  if (!fields.includes(target)) return;
+  setFieldError(target);
   status.textContent = '';
+  startAnotherMessage();
 });
 
 async function displayResult(response) {
@@ -84,7 +95,9 @@ async function displayResult(response) {
   }
   if (response.ok && !result?.error && !errors.length
     && (result?.ok === true || typeof result?.next === 'string')) {
+    messageSent = true;
     form.reset();
+    alert.textContent = '';
     status.textContent = 'Thanks. Your message was sent.';
     return;
   }
@@ -116,6 +129,7 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
+  startAnotherMessage();
   const responseToken = widget === undefined ? '' : window.turnstile.getResponse(widget);
   if (!responseToken) {
     if (verificationError) {
@@ -149,7 +163,7 @@ form.addEventListener('submit', async (event) => {
   } finally {
     send.disabled = false;
     for (const field of fields) field.readOnly = false;
-    resetVerification();
+    if (!messageSent) resetVerification();
   }
   firstInvalid?.focus();
 });
