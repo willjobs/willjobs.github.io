@@ -54,7 +54,14 @@ function setFieldError(field, message = '') {
   else field.removeAttribute('aria-invalid');
 }
 
+status.addEventListener('animationend', (event) => {
+  if (event.animationName !== 'contact-success-fade') return;
+  status.textContent = '';
+  status.classList.remove('contact-success');
+});
+
 form.addEventListener('invalid', ({ target }) => {
+  if (messageSent) return;
   status.textContent = '';
   setFieldError(target, target.validationMessage);
 }, true);
@@ -62,6 +69,7 @@ form.addEventListener('invalid', ({ target }) => {
 function startAnotherMessage() {
   if (!messageSent) return;
   messageSent = false;
+  status.classList.remove('contact-success');
   resetVerification();
 }
 
@@ -98,7 +106,8 @@ async function displayResult(response) {
     messageSent = true;
     form.reset();
     alert.textContent = '';
-    status.textContent = 'Thanks. Your message was sent.';
+    status.classList.add('contact-success');
+    status.textContent = 'Thank you! Your message has been sent.';
     return;
   }
   let firstInvalid;
