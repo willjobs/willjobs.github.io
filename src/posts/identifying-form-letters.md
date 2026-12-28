@@ -1,5 +1,5 @@
 ---
-title: "Form Letter Identification via Supervised Learning (Jobs)"
+title: "Form Letter Identification via Supervised Learning"
 slug: "identifying-form-letters"
 date: "2021-07-19"
 datePrecision: "year"
