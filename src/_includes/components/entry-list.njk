@@ -5,7 +5,7 @@
       <time datetime="{{ entry.date | dateValue(entry.data.datePrecision) }}">{{ entry.date | dateLabel(entry.data.datePrecision) }}</time>
       <span aria-hidden="true">·</span> {{ entry.data.type }}
     </p>
-    <h{{ entryLevel or 2 }}><a href="{{ entry.data.url if entry.data.type == 'link' else entry.url }}">{{ entry.data.title }}{% if entry.data.type == 'link' %} <span class="external-mark" aria-hidden="true"></span><span class="sr-only"> (external site)</span>{% endif %}</a></h{{ entryLevel or 2 }}>
+    <h{{ entryLevel or 2 }}><a href="{{ entry.data.url if entry.data.type == 'link' else entry.url }}">{{ entry.data.title }}{% if entry.data.type == 'link' %}<span class="sr-only"> (external site)</span>{% endif %}</a></h{{ entryLevel or 2 }}>
     {% if entry.data.type == 'link' or entry.data.summary %}
     <p class="entry-summary">
       {% if entry.data.type == 'link' %}<span>{{ entry.data.url | sourceDomain }}</span>{% if entry.data.summary %}<span aria-hidden="true"> · </span>{% endif %}{% endif %}

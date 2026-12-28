@@ -3,7 +3,7 @@
   <img src="{{ project.data.image }}" alt="{{ project.data.image_alt }}" width="240" height="160" decoding="async">
   {% endif %}
   <div class="project-card-copy">
-    <h{{ projectLevel or 3 }}><a href="{{ project.data.url }}">{{ project.data.title }} <span class="external-mark" aria-hidden="true"></span><span class="sr-only"> (external site)</span></a></h{{ projectLevel or 3 }}>
+    <h{{ projectLevel or 3 }}><a href="{{ project.data.url }}">{{ project.data.title }}<span class="sr-only"> (external site)</span></a></h{{ projectLevel or 3 }}>
     <p>{{ project.data.description }}</p>
   </div>
 </li>

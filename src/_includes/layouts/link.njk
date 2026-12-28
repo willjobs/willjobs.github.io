@@ -5,7 +5,7 @@ layout: layouts/base.njk
   <a class="back-link" href="/writing/">← All writing</a>
   <header class="reading-header">
     <p class="entry-meta">Link <span aria-hidden="true">·</span> <time datetime="{{ page.date | dateValue(datePrecision) }}">{{ page.date | dateLabel(datePrecision) }}</time></p>
-    <h1><a href="{{ url }}">{{ title }} <span class="external-mark" aria-hidden="true"></span><span class="sr-only"> (external site)</span></a></h1>
+    <h1><a href="{{ url }}">{{ title }}<span class="sr-only"> (external site)</span></a></h1>
     <p class="reading-meta">{{ source or (url | sourceDomain) }}{% if source %} <span aria-hidden="true">·</span> {{ url | sourceDomain }}{% endif %}</p>
   </header>
   <div class="prose">{{ content | cleanArticle | safe }}</div>

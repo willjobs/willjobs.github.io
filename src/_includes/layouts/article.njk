@@ -34,7 +34,7 @@ layout: layouts/base.njk
     {% if relatedProject %}
       {% for project in collections.projects %}
         {% if project.data.slug == relatedProject %}
-        <a href="{{ project.data.url }}">{{ project.data.title }} <span class="external-mark" aria-hidden="true"></span><span class="sr-only"> (external site)</span></a>
+        <a href="{{ project.data.url }}">{{ project.data.title }}<span class="sr-only"> (external site)</span></a>
         {% endif %}
       {% endfor %}
     {% endif %}

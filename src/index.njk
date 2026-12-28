@@ -8,7 +8,7 @@ layout: layouts/base.njk
     <li><a href="/resume/">Resume</a></li>
     <li><a href="/contact/">Contact Me</a></li>
     {% for contact in site.contacts %}
-    <li><a href="{{ contact.url }}">{{ contact.label }} <span class="external-mark" aria-hidden="true"></span><span class="sr-only"> (external site)</span></a></li>
+    <li><a href="{{ contact.url }}" target="_blank" rel="noopener">{{ contact.label }}<span class="sr-only"> (opens in a new tab)</span></a></li>
     {% endfor %}
   </ul>
 </section>

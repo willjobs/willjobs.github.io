@@ -94,11 +94,11 @@ img { max-inline-size: 100%; block-size: auto; }
   font-size: .875rem;
 }
 
-.site-header a, .site-footer a, .inline-links a { text-decoration: none; }
-.site-header a:hover, .site-footer a:hover, .inline-links a:hover { text-decoration: underline; }
+.site-header a, .site-footer a { text-decoration: none; }
+.site-header a:hover, .site-footer a:hover { text-decoration: underline; }
 .site-header .wordmark { color: var(--text); font-size: 1rem; font-weight: 700; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
-.site-header nav a, .intro .inline-links a, .site-footer a {
+.site-header nav a, .site-footer a {
   display: inline-flex;
   align-items: center;
   gap: .25rem;
@@ -133,25 +133,15 @@ img { max-inline-size: 100%; block-size: auto; }
 
 .intro p { font-size: clamp(1.05rem, 2.2vw, 1.2rem); }
 .intro .inline-links { margin-block-start: .3rem; font-size: .875rem; }
-/* Draw the external arrow without depending on an installed symbol font. */
-.external-mark {
+.intro .inline-links a {
   display: inline-block;
-  inline-size: .63em;
-  block-size: .63em;
-  position: relative;
-  vertical-align: .04em;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
+  min-block-size: 2.75rem;
+  padding-block: .7rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
 }
-.external-mark::before {
-  content: "";
-  position: absolute;
-  inset: -1px 0 auto auto;
-  inline-size: .84em;
-  border-top: 1px solid currentColor;
-  transform: rotate(-45deg);
-  transform-origin: right center;
-}
+.intro .inline-links a:hover { text-decoration-color: currentColor; }
 
 .home-columns {
   display: grid;
