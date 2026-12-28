@@ -228,6 +228,24 @@ img { max-inline-size: 100%; block-size: auto; }
   padding-block-start: clamp(1.75rem, 5vw, 3rem);
 }
 .index-page h1 { font-size: clamp(2rem, 4vw, 2.65rem); margin-block-end: 1.5rem; }
+
+.contact-form iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.contact-fallback { margin-block-start: 1rem; font-size: .875rem; }
+
+@media (prefers-color-scheme: dark) {
+  /* The embedded form uses a light color scheme with dark text. */
+  .contact-form {
+    background: #f8f8f3;
+    border-radius: .45rem;
+    padding: 1rem;
+  }
+}
+
 .project-list--index .project-card { grid-template-columns: clamp(4.3rem, 14vw, 8rem) minmax(0, 1fr); }
 .project-list--index .project-card--text { grid-template-columns: minmax(0, 1fr); }
 .writing-filters { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-block-end: .9rem; font-size: .9rem; }

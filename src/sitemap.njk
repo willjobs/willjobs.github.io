@@ -4,7 +4,7 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  {% for path in ['/', '/projects/', '/writing/', '/resume/', '/blog/', '/blog/downloading-public-comments'] %}
+  {% for path in ['/', '/projects/', '/writing/', '/resume/', '/contact/', '/blog/', '/blog/downloading-public-comments'] %}
   <url><loc>{{ path | absoluteUrl }}</loc></url>
   {% endfor %}
   {% for entry in collections.writing %}
