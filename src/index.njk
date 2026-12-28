@@ -6,10 +6,10 @@ layout: layouts/base.njk
   <p>{{ site.description }}</p>
   <ul class="plain-list inline-links">
     <li><a href="/resume/">Resume</a></li>
-    <li><a href="/contact/">Contact Me</a></li>
     {% for contact in site.contacts %}
     <li><a href="{{ contact.url }}" target="_blank" rel="noopener">{{ contact.label }}<span class="sr-only"> (opens in a new tab)</span></a></li>
     {% endfor %}
+    <li class="intro-contact"><a href="/contact/">Contact Me</a></li>
   </ul>
 </section>
 <div class="home-columns">

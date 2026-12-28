@@ -133,6 +133,7 @@ img { max-inline-size: 100%; block-size: auto; }
 
 .intro p { font-size: clamp(1.05rem, 2.2vw, 1.2rem); }
 .intro .inline-links { margin-block-start: .3rem; font-size: .875rem; }
+.intro-contact { margin-inline-start: auto; }
 .intro .inline-links a {
   display: inline-block;
   min-block-size: 2.75rem;
