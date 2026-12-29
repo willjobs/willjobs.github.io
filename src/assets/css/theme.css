@@ -36,26 +36,52 @@
 
 :root {
   color-scheme: light dark;
-  --color-background: #FFFFFF;
-  --color-accent: #102D60;
-  --color-text: #252B35;
-  --color-muted: #526071;
-  --color-surface: #F2F7FC;
-  --color-border: #D2DFEC;
-  --color-link-hover: #245AA0;
-  --color-surface-hover: #E6F0FA;
+  --color-background: light-dark(#FFFFFF, #141D2B);
+  --color-accent: light-dark(#102D60, #B5D2FA);
+  --color-text: light-dark(#252B35, #E8EEF6);
+  --color-muted: light-dark(#526071, #B1BFD0);
+  --color-surface: light-dark(#F2F7FC, #1D2A3D);
+  --color-border: light-dark(#D2DFEC, #384C66);
+  --color-link-hover: light-dark(#245AA0, #D4E5FF);
+  --color-surface-hover: light-dark(#E6F0FA, #263850);
   --font-family: 'Oxygen', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #141D2B;
-    --color-accent: #B5D2FA;
-    --color-text: #E8EEF6;
-    --color-muted: #B1BFD0;
-    --color-surface: #1D2A3D;
-    --color-border: #384C66;
-    --color-link-hover: #D4E5FF;
-    --color-surface-hover: #263850;
-  }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+[data-theme-toggle] { flex: none; }
+[data-theme-toggle]:empty { display: none; }
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: .35rem;
+  background: transparent;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.theme-toggle:hover { background: var(--color-surface-hover); }
+.theme-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.theme-toggle svg {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle[aria-pressed="true"] .theme-icon-moon,
+.theme-toggle[aria-pressed="false"] .theme-icon-sun { display: none; }
+
+@media print {
+  [data-theme-toggle] { display: none; }
 }

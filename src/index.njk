@@ -2,7 +2,10 @@
 layout: layouts/base.njk
 ---
 <section class="intro" aria-labelledby="name">
-  <h1 id="name">{{ site.name }}</h1>
+  <div class="intro-title">
+    <h1 id="name">{{ site.name }}</h1>
+    <div data-theme-toggle></div>
+  </div>
   <p>{{ site.description }}</p>
   <ul class="plain-list inline-links">
     <li><a href="/resume/">Resume</a></li>

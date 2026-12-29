@@ -11,6 +11,7 @@
     <link rel="canonical" href="https://willjobs.com/resume/">
     <link href="../../dependencies/fonts.css" rel="stylesheet" type="text/css">
     <link href="../../dependencies/layout.css" rel="stylesheet" type="text/css">
+    <script src="../assets/js/theme.js"></script>
     <link href="../assets/css/theme.css" rel="stylesheet" media="screen">
     <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Ctext%20x='0'%20y='16'%3EWJ%3C/text%3E%3C/svg%3E" />
     <style>
@@ -28,13 +29,17 @@
             a { color: var(--color-accent); }
             a:hover { color: var(--color-link-hover); }
 
-            .resume-home {
-                display: block;
+            .resume-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
                 max-width: 800px;
                 margin: 1rem auto 0;
                 padding-inline: 1rem;
-                font: .875rem/1.5 var(--font-family);
             }
+
+            .resume-home { font: .875rem/1.5 var(--font-family); }
         }
 
         @media screen and (max-width: 750px) {
@@ -56,13 +61,16 @@
         }
 
         @media print {
-            .resume-home { display: none; }
+            .resume-top { display: none; }
         }
     </style>
 </head>
 
 <body>
-    <a class="resume-home" href="/">← Will Jobs</a>
+    <header class="resume-top">
+        <a class="resume-home" href="/">← Will Jobs</a>
+        <div data-theme-toggle></div>
+    </header>
     <div id="resume-wrapper">
         <div id="resume">
             <div id="main-details">
