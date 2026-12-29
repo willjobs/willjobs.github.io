@@ -72,20 +72,18 @@
 .site-header a { color: var(--color-accent); text-decoration: none; }
 .site-header a:hover { color: var(--color-link-hover); text-decoration: underline; }
 .site-header a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
-.site-header .wordmark { font-size: 1rem; font-weight: 700; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-inline-start: auto; }
+.site-header .wordmark { margin-inline-end: auto; font-size: 1rem; font-weight: 700; }
+.site-header nav {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0 clamp(.5rem, 2.5vw, 1.2rem);
+}
 .site-header nav a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
 .site-header nav a[aria-current] { text-decoration: underline; }
 
-@media (max-width: 43rem) {
-  .site-header nav { gap: 0 .9rem; }
-}
-
 @media (max-width: 25rem) {
-  .site-header { align-items: start; gap: 0 .5rem; padding-block: .7rem .2rem; }
-  .site-header .wordmark { width: 100%; }
-  .site-header nav { gap: 0 .65rem; margin-inline-start: 0; }
-  .site-header [data-theme-toggle] { margin-inline-start: auto; }
+  .site-header { align-items: start; column-gap: .5rem; }
 }
 
 [data-theme-toggle] { flex: none; }
