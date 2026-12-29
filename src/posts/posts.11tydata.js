@@ -1,3 +1,5 @@
+import { writingSlug } from '../../writing-slug.js';
+
 export default {
   layout: 'layouts/article.njk',
   type: 'article',
@@ -5,7 +7,7 @@ export default {
   topics: [],
   section: 'writing',
   eleventyComputed: {
-    permalink: (data) => data.draft ? false : `/writing/${data.slug}/`,
+    permalink: (data) => data.draft ? false : `/writing/${writingSlug(data, data.page.inputPath)}/`,
     eleventyExcludeFromCollections: (data) => data.draft === true,
   },
 };

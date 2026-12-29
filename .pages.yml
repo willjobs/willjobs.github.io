@@ -11,7 +11,9 @@ content:
     type: collection
     path: src/posts
     subfolders: false
-    filename: '{fields.slug}.md'
+    filename:
+      template: '{primary}.md'
+      field: create
     operations:
       rename: false
     view:
@@ -22,14 +24,7 @@ content:
         order: desc
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - name: slug
-        label: Slug
-        type: string
-        required: true
-        description: Use lowercase letters, numbers, and hyphens. Keep this value when editing a published article.
-        pattern:
-          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
-          message: Use lowercase letters, numbers, and single hyphens between words.
+      - { name: slug, type: string, hidden: true }
       - name: type
         label: Type
         type: select
@@ -41,7 +36,7 @@ content:
       - { name: date, label: Date, type: date, required: true }
       - { name: draft, label: Draft, type: boolean, default: true }
       - { name: summary, label: Summary, type: text }
-      - { name: topics, label: Topics, type: string, list: true }
+      - { name: topics, label: Tags, type: string, list: true }
       - name: image
         label: Cover image
         type: image
@@ -64,7 +59,9 @@ content:
     type: collection
     path: src/links
     subfolders: false
-    filename: '{fields.slug}.md'
+    filename:
+      template: '{primary}.md'
+      field: create
     operations:
       rename: false
     view:
@@ -82,19 +79,12 @@ content:
           regex: '^https?://[^\s/]+\S*$'
           message: Enter a URL that starts with http:// or https://.
       - { name: title, label: Title, type: string, required: true }
-      - name: slug
-        label: Slug
-        type: string
-        required: true
-        description: Use lowercase letters, numbers, and hyphens. Keep this value when editing a published link.
-        pattern:
-          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
-          message: Use lowercase letters, numbers, and single hyphens between words.
+      - { name: slug, type: string, hidden: true }
       - { name: date, label: Date, type: date, required: true }
       - { name: draft, label: Draft, type: boolean, default: true }
       - { name: source, label: Source name, type: string }
       - { name: summary, label: Feed summary, type: text }
-      - { name: topics, label: Topics, type: string, list: true }
+      - { name: topics, label: Tags, type: string, list: true }
       - { name: type, type: string, hidden: true, default: link }
       - name: body
         label: Commentary

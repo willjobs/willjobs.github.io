@@ -5,6 +5,7 @@ import anchor from 'markdown-it-anchor';
 import sanitizeHtml from 'sanitize-html';
 import syntaxHighlight from '@11ty/eleventy-plugin-syntaxhighlight';
 import site from './src/_data/site.json' with { type: 'json' };
+import { writingSlug } from './writing-slug.js';
 
 const dateFormat = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
@@ -29,9 +30,8 @@ function requireWebUrl(value, field, item) {
   }
 }
 
-function checkSlug(item, used) {
-  const { slug, title } = item.data;
-  requireText(title, 'title', item);
+function checkSlug(item, used, slug = item.data.slug) {
+  requireText(item.data.title, 'title', item);
   if (!slugPattern.test(slug ?? '') || used.has(slug)) {
     throw new Error(`${item.inputPath}: slug must be unique and use lowercase letters, numbers and hyphens`);
   }
@@ -64,7 +64,7 @@ function projects(api) {
 }
 
 function writing(api) {
-  const slugs = new Set();
+  const slugs = new Set(['articles', 'links']);
   const entries = api.getFilteredByGlob(['src/posts/*.md', 'src/links/*.md']);
   for (const item of entries) {
     const { data } = item;
@@ -72,7 +72,7 @@ function writing(api) {
       throw new Error(`${item.inputPath}: draft must be a boolean`);
     }
     if (data.draft) continue;
-    checkSlug(item, slugs);
+    checkSlug(item, slugs, writingSlug(data, item.inputPath));
     if (!data.date || Number.isNaN(item.date.getTime())) {
       throw new Error(`${item.inputPath}: a publication date is required`);
     }
@@ -88,7 +88,7 @@ function writing(api) {
   }
   return entries.filter((item) => !item.data.draft).sort((a, b) => b.date - a.date
     || (b.data.seriesPart ?? 0) - (a.data.seriesPart ?? 0)
-    || a.data.slug.localeCompare(b.data.slug));
+    || writingSlug(a.data, a.inputPath).localeCompare(writingSlug(b.data, b.inputPath)));
 }
 
 const articleTags = sanitizeHtml.defaults.allowedTags.concat(['img', 'figure', 'figcaption', 'details', 'summary', 'video']);
