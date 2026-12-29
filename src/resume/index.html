@@ -11,16 +11,29 @@
     <link rel="canonical" href="https://willjobs.com/resume/">
     <link href="../../dependencies/fonts.css" rel="stylesheet" type="text/css">
     <link href="../../dependencies/layout.css" rel="stylesheet" type="text/css">
+    <link href="../assets/css/theme.css" rel="stylesheet" media="screen">
     <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Ctext%20x='0'%20y='16'%3EWJ%3C/text%3E%3C/svg%3E" />
     <style>
         @media screen {
+            body {
+                background: var(--color-background);
+                color: var(--color-text);
+                font-family: var(--font-family);
+            }
+
+            #resume, .section-title { border-color: var(--color-border); }
+            #resume { border-style: solid; }
+            #name { color: var(--color-accent); }
+            #name, .section-title { font-weight: 700; }
+            a { color: var(--color-accent); }
+            a:hover { color: var(--color-link-hover); }
+
             .resume-home {
                 display: block;
                 max-width: 800px;
                 margin: 1rem auto 0;
                 padding-inline: 1rem;
-                color: #285b46;
-                font: .875rem/1.5 system-ui, sans-serif;
+                font: .875rem/1.5 var(--font-family);
             }
         }
 
@@ -40,12 +53,6 @@
             #name { font-size: 2rem; }
             .section-title { font-size: 1.15rem; }
             html, body { font-size: 16px; }
-        }
-
-        @media screen and (prefers-color-scheme: dark) {
-            body { color-scheme: dark; background: #20241f; color: #edf0e8; }
-            #resume, .section-title { border-color: #414a40; }
-            a, .resume-home { color: #a0d0b5; }
         }
 
         @media print {
