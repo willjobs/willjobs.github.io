@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+title: Contact
+summary: Send a message to Will Jobs.
+---
+<div class="index-page">
+  <h1>{{ title }}</h1>
+  <form class="contact-form" id="contact-form" action="https://formspree.io/f/xbgywyby" method="post">
+    <div class="contact-field">
+      <label for="contact-name">Name</label>
+      <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
+      <p class="contact-error" id="contact-name-error"></p>
+    </div>
+    <div class="contact-field">
+      <label for="contact-email">Email</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error">
+      <p class="contact-error" id="contact-email-error"></p>
+    </div>
+    <div class="contact-field">
+      <label for="contact-message">Message</label>
+      <textarea id="contact-message" name="message" rows="6" required aria-describedby="contact-message-error"></textarea>
+      <p class="contact-error" id="contact-message-error"></p>
+    </div>
+    <div hidden>
+      <label for="contact-website">Leave this field empty</label>
+      <input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div id="contact-turnstile" data-sitekey="0x4AAAAAAHGelvTFOusVVl4M"></div>
+    <noscript><p class="contact-error">Enable JavaScript to complete the spam check and send a message.</p></noscript>
+    <div class="contact-actions">
+      <button type="submit" id="contact-send" disabled>Send message</button>
+      <p class="contact-error" role="alert" id="contact-error"></p>
+    </div>
+  </form>
+  <p role="status" id="contact-status" tabindex="-1"></p>
+</div>
+<script type="module" src="/assets/js/contact.js"></script>

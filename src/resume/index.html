@@ -1,24 +1,81 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     <meta http-equiv="cache-control" content="Private" />
     <meta http-equiv="Expires" content="600" />
 
-    <title>Will Jobs</title>
-    <link href="dependencies/fonts.css" rel="stylesheet" type="text/css">
-    <link href="dependencies/layout.css" rel="stylesheet" type="text/css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Will Jobs — Résumé</title>
+    <link rel="canonical" href="https://willjobs.com/resume/">
+    <link href="../../dependencies/fonts.css" rel="stylesheet" type="text/css">
+    <link href="../../dependencies/layout.css" rel="stylesheet" type="text/css">
+    <script src="../assets/js/theme.js"></script>
+    <link href="../assets/css/theme.css" rel="stylesheet" media="screen">
     <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Ctext%20x='0'%20y='16'%3EWJ%3C/text%3E%3C/svg%3E" />
+    <style>
+        @media screen {
+            body {
+                background: var(--color-background);
+                color: var(--color-text);
+                font-family: var(--font-family);
+            }
+
+            #resume, .section-title { border-color: var(--color-border); }
+            #resume { border-style: solid; }
+            #name { color: var(--color-accent); }
+            #name, .section-title { font-weight: 700; }
+            a { color: var(--color-accent); }
+            a:hover { color: var(--color-link-hover); }
+
+            .resume-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+                max-width: 800px;
+                margin: 1rem auto 0;
+                padding-inline: 1rem;
+            }
+
+            .resume-home { font: .875rem/1.5 var(--font-family); }
+        }
+
+        @media screen and (max-width: 750px) {
+            #resume-wrapper { padding: .75rem; }
+            #resume { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; }
+            #main-details { padding: 0; }
+            .main-area { padding: 0; }
+            .section-content { box-sizing: border-box; margin-left: 0; }
+            .col-left, .col-right { display: block; width: auto; text-align: left; }
+            article li { padding-right: 0; }
+            p, article li, .section-content :is(.company, .dates, .position, .position2) {
+                font-size: 14px;
+                line-height: 1.4;
+            }
+            .contact-details { font-size: 14px; }
+            #name { font-size: 2rem; }
+            .section-title { font-size: 1.15rem; }
+            html, body { font-size: 16px; }
+        }
+
+        @media print {
+            .resume-top { display: none; }
+        }
+    </style>
 </head>
 
 <body>
+    <header class="resume-top">
+        <a class="resume-home" href="/">← Will Jobs</a>
+        <div data-theme-toggle></div>
+    </header>
     <div id="resume-wrapper">
         <div id="resume">
             <div id="main-details">
                 <div id="name"><h1>Will Jobs</h1></div>
                 <div class="contact-details">
-                    <a href="mailto:jobs@willjobs.com">jobs@willjobs.com</a> | 
                     <a href="https://github.com/willjobs" target="_blank">github.com/willjobs</a> | 
                     <a href="https://linkedin.com/in/willjobs" target="_blank">linkedin.com/in/willjobs</a>
                 </div>

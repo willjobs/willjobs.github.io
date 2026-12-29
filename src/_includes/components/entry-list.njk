@@ -1,0 +1,20 @@
+<ol class="plain-list entry-list">
+  {% for entry in entries %}
+  <li class="entry">
+    <p class="entry-meta">
+      <time datetime="{{ entry.date | dateValue(entry.data.datePrecision) }}">{{ entry.date | dateLabel(entry.data.datePrecision) }}</time>
+      <span aria-hidden="true">·</span> {{ entry.data.type }}
+    </p>
+    <h{{ entryLevel or 2 }}><a href="{{ entry.data.url if entry.data.type == 'link' else entry.url }}">{{ entry.data.title }}{% if entry.data.type == 'link' %}<span class="sr-only"> (external site)</span>{% endif %}</a></h{{ entryLevel or 2 }}>
+    {% if entry.data.type == 'link' or entry.data.summary %}
+    <p class="entry-summary">
+      {% if entry.data.type == 'link' %}<span>{{ entry.data.url | sourceDomain }}</span>{% if entry.data.summary %}<span aria-hidden="true"> · </span>{% endif %}{% endif %}
+      {{ entry.data.summary }}
+    </p>
+    {% endif %}
+    {% if entry.data.type == 'link' %}
+    <a class="small-link" href="{{ entry.url }}">Permalink<span class="sr-only"> for {{ entry.data.title }}</span></a>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>

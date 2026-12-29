@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+---
+<section class="intro" aria-labelledby="name">
+  <div class="intro-title">
+    <h1 id="name">{{ site.name }}</h1>
+    <div data-theme-toggle></div>
+  </div>
+  <p>{{ site.description }}</p>
+  <ul class="plain-list inline-links">
+    <li><a href="/resume/">Resume</a></li>
+    {% for contact in site.contacts %}
+    <li><a href="{{ contact.url }}" target="_blank" rel="noopener">{{ contact.label }}<span class="sr-only"> (opens in a new tab)</span></a></li>
+    {% endfor %}
+    <li class="intro-contact"><a href="/contact/">Contact Me</a></li>
+  </ul>
+</section>
+<div class="home-columns">
+  <section aria-labelledby="home-projects">
+    <h2 class="section-heading" id="home-projects"><a href="/projects/">Projects</a></h2>
+    <ul class="plain-list project-list">
+      {% for project in collections.projects | featuredProjects %}
+      {% include "components/project-card.njk" %}
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="home-writing" aria-labelledby="home-writing">
+    <h2 class="section-heading" id="home-writing"><a href="/writing/">Writing</a></h2>
+    {% set entries = collections.writing | recentWriting %}
+    {% if entries.length %}
+    {% set entryLevel = 3 %}
+    {% include "components/entry-list.njk" %}
+    {% endif %}
+  </section>
+</div>

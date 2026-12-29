@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+---
+{% set body = content | cleanArticle %}
+{% set headings = body | headingLinks %}
+<article class="reading">
+  <a class="back-link" href="/writing/">← All writing</a>
+  <header class="reading-header">
+    <h1>{{ title }}</h1>
+    {% if summary %}<p class="reading-summary">{{ summary }}</p>{% endif %}
+    <p class="reading-meta">{{ site.name }} <span aria-hidden="true">·</span> <time datetime="{{ page.date | dateValue(datePrecision) }}">{{ page.date | dateLabel(datePrecision) }}</time>{% if seriesPart %} <span aria-hidden="true">·</span> Public comments, part {{ seriesPart }}{% endif %}</p>
+  </header>
+  {% if headings.length >= 4 %}
+  <details class="article-contents" open>
+    <summary>On this page</summary>
+    <ol class="plain-list">
+      {% for heading in headings %}
+      <li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+      {% endfor %}
+    </ol>
+  </details>
+  {% endif %}
+  <div class="prose">
+    {% if image %}
+    <figure>
+      <img src="{{ image }}" alt="{{ image_alt }}" decoding="async">
+      {% if image_caption %}<figcaption>{{ image_caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+    {{ body | safe }}
+  </div>
+  <footer class="reading-footer">
+    {% include "components/topics.njk" %}
+    {% if relatedProject %}
+      {% for project in collections.projects %}
+        {% if project.data.slug == relatedProject %}
+        <a href="{{ project.data.url }}">{{ project.data.title }}<span class="sr-only"> (external site)</span></a>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </footer>
+</article>

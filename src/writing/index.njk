@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+title: Writing
+summary: Articles, notes, and links from Will Jobs.
+---
+<div class="index-page">
+  <h1>{{ title }}</h1>
+  {% set entries = collections.writing %}
+  {% if entries.length %}
+    {% include "components/writing-filters.njk" %}
+    {% include "components/entry-list.njk" %}
+  {% else %}
+    <p>No writing published yet.</p>
+  {% endif %}
+</div>

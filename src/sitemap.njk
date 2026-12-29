@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% for path in ['/', '/projects/', '/writing/', '/resume/', '/contact/', '/blog/', '/blog/downloading-public-comments'] %}
+  <url><loc>{{ path | absoluteUrl }}</loc></url>
+  {% endfor %}
+  {% for entry in collections.writing %}
+  <url><loc>{{ entry.url | absoluteUrl }}</loc></url>
+  {% endfor %}
+  {% for view in collections.writingViews %}
+  <url><loc>{{ view.path | absoluteUrl }}</loc></url>
+  {% endfor %}
+</urlset>
