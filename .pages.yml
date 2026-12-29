@@ -1,0 +1,158 @@
+media:
+  input: src/images
+  output: /images
+  extensions: [avif, gif, jpg, jpeg, png, webp]
+  maxsize: 5MB
+  rename: safe
+
+content:
+  - name: articles
+    label: Articles and notes
+    type: collection
+    path: src/posts
+    subfolders: false
+    filename: '{fields.slug}.md'
+    operations:
+      rename: false
+    view:
+      fields: [title, date, draft]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        description: Use lowercase letters, numbers, and hyphens. Keep this value when editing a published article.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Use lowercase letters, numbers, and single hyphens between words.
+      - name: type
+        label: Type
+        type: select
+        default: article
+        options:
+          values:
+            - { value: article, label: Article }
+            - { value: note, label: Note }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: draft, label: Draft, type: boolean, default: true }
+      - { name: summary, label: Summary, type: text }
+      - { name: topics, label: Topics, type: string, list: true }
+      - name: image
+        label: Cover image
+        type: image
+        options: { path: src/images/posts }
+      - { name: image_alt, label: Cover image alt text, type: string, default: '' }
+      - { name: image_caption, label: Cover image caption, type: string }
+      - name: relatedProject
+        label: Related project slug
+        type: string
+        description: Enter the slug of an existing project to link to it at the end of the article.
+      - { name: datePrecision, type: string, hidden: true }
+      - { name: seriesPart, type: number, hidden: true }
+      - name: body
+        label: Article
+        type: rich-text
+        options: { path: src/images/posts }
+
+  - name: links
+    label: Links
+    type: collection
+    path: src/links
+    subfolders: false
+    filename: '{fields.slug}.md'
+    operations:
+      rename: false
+    view:
+      fields: [title, date, draft]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: url
+        label: Link URL
+        type: string
+        required: true
+        pattern:
+          regex: '^https?://[^\s/]+\S*$'
+          message: Enter a URL that starts with http:// or https://.
+      - { name: title, label: Title, type: string, required: true }
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        description: Use lowercase letters, numbers, and hyphens. Keep this value when editing a published link.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Use lowercase letters, numbers, and single hyphens between words.
+      - { name: date, label: Date, type: date, required: true }
+      - { name: draft, label: Draft, type: boolean, default: true }
+      - { name: source, label: Source name, type: string }
+      - { name: summary, label: Feed summary, type: text }
+      - { name: topics, label: Topics, type: string, list: true }
+      - { name: type, type: string, hidden: true, default: link }
+      - name: body
+        label: Commentary
+        type: rich-text
+        options: { path: src/images/posts }
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/projects/items
+    subfolders: false
+    filename: '{fields.slug}.md'
+    operations:
+      rename: false
+    view:
+      fields: [title, order, featured]
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        description: Use lowercase letters, numbers, and hyphens. Keep this value for existing projects.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Use lowercase letters, numbers, and single hyphens between words.
+      - name: url
+        label: Live project URL
+        type: string
+        required: true
+        pattern:
+          regex: '^https?://[^\s/]+\S*$'
+          message: Enter a URL that starts with http:// or https://.
+      - { name: description, label: Short description, type: text, required: true }
+      - name: repository
+        label: Repository URL
+        type: string
+        pattern:
+          regex: '^https?://[^\s/]+\S*$'
+          message: Enter a URL that starts with http:// or https://.
+      - name: image
+        label: Thumbnail
+        type: image
+        options: { path: src/images/projects }
+      - { name: image_alt, label: Thumbnail alt text, type: string, default: '' }
+      - name: order
+        label: Display order
+        type: number
+        required: true
+        default: 60
+        description: Use a whole number. Lower numbers appear first.
+      - { name: featured, label: Show on homepage, type: boolean, default: true }
+      - name: body
+        label: Project notes
+        type: rich-text
+        description: Optional notes stored with the project. The site displays the short description.
+        options: { path: src/images/projects }

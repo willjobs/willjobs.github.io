@@ -19,6 +19,14 @@ Choose the address printed by the development server for a local preview. The pr
 - **Media** live in `src/images/`; reference them by their public `/images/` paths. Project thumbnails were cropped from the live projects. The 2021 grad-school series comes from the [Public Comments Project](https://github.com/willjobs/public-comments-project/tree/main/blogposts). It uses the first commit containing those posts as the archive sort date and displays the year because individual publication dates are unknown. Part numbers break the archive sort tie. Article text and illustrations came from the source posts. Navigation, section anchors, and image paths were adapted for this site.
 - **Résumé** is the public HTML in `src/resume/index.html`. Open it directly from the checkout or visit `/resume/`, then use Chrome’s Print → Save as PDF. Keep any version with a phone number outside this public checkout.
 
+## Edit with Pages CMS
+
+Open the [website project in Pages CMS](https://app.pagescms.org/github/willjobs/willjobs.github.io) and select the `personal-site-redesign` branch while testing. Each save creates a Git commit on the selected branch.
+
+- To test link publishing from an iPhone, open **Links**, create an entry, paste its URL, and enter a title and a unique lowercase slug such as `cms-link-test`. Leave **Draft** enabled and save. Commentary and a feed summary are optional. Draft source is still visible on GitHub, so use disposable text and omit private details.
+- In **Articles and notes**, set a title and a stable slug, write the body, and add images from the media library as needed. Use **Source** mode when editing the imported grad-school posts' HTML figures or custom heading anchors.
+- In **Projects**, use the short description for the card, select a thumbnail, and set the display order and homepage visibility. Add a text alternative for informative images. Leave alt text blank for decorative project thumbnails.
+
 ## Existing routes
 
 The five featured project links go directly to their existing deployments. `/blog/` is separately hosted. Existing root-level legacy pages are copied into the static build alongside the site’s `CNAME`, favicon, and verification file.

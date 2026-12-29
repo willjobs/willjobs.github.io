@@ -42,8 +42,8 @@ function checkImage(item) {
   const { image, image_alt: alt } = item.data;
   if (!image) return;
   if (!/^\/images\/(?:[a-z0-9_-]+\/)*[a-z0-9_.+-]+\.(?:avif|gif|jpe?g|png|webp)$/i.test(image)
-    || !existsSync(`src${image}`) || typeof alt !== 'string') {
-    throw new Error(`${item.inputPath}: image must be a local image with an image_alt field`);
+    || !existsSync(`src${image}`) || (alt !== undefined && typeof alt !== 'string')) {
+    throw new Error(`${item.inputPath}: image must be a local image and image_alt, if set, must be text`);
   }
 }
 
