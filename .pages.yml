@@ -11,9 +11,7 @@ content:
     type: collection
     path: src/posts
     subfolders: false
-    filename:
-      template: '{primary}.md'
-      field: create
+    filename: '{primary}.md'
     operations:
       rename: false
     view:
@@ -24,7 +22,6 @@ content:
         order: desc
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: slug, type: string, hidden: true }
       - name: type
         label: Type
         type: select
@@ -53,15 +50,20 @@ content:
         label: Article
         type: rich-text
         options: { path: src/images/posts }
+      - name: slug
+        label: Custom URL ending (optional)
+        type: string
+        description: Leave blank to use the title. Set this before publishing if you want a different URL ending.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Use lowercase letters, numbers, and single hyphens between words.
 
   - name: links
     label: Links
     type: collection
     path: src/links
     subfolders: false
-    filename:
-      template: '{primary}.md'
-      field: create
+    filename: '{primary}.md'
     operations:
       rename: false
     view:
@@ -79,7 +81,6 @@ content:
           regex: '^https?://[^\s/]+\S*$'
           message: Enter a URL that starts with http:// or https://.
       - { name: title, label: Title, type: string, required: true }
-      - { name: slug, type: string, hidden: true }
       - { name: date, label: Date, type: date, required: true }
       - { name: draft, label: Draft, type: boolean, default: true }
       - { name: source, label: Source name, type: string }
@@ -90,6 +91,13 @@ content:
         label: Commentary
         type: rich-text
         options: { path: src/images/posts }
+      - name: slug
+        label: Custom URL ending (optional)
+        type: string
+        description: Leave blank to use the title. Set this before publishing if you want a different URL ending.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Use lowercase letters, numbers, and single hyphens between words.
 
   - name: projects
     label: Projects

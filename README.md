@@ -23,8 +23,8 @@ Choose the address printed by the development server for a local preview. The pr
 
 Open the [website project in Pages CMS](https://app.pagescms.org/github/willjobs/willjobs.github.io) and select the `personal-site-redesign` branch while testing. Each save creates a Git commit on the selected branch.
 
-- To test link publishing from an iPhone, open **Links**, create an entry, paste its URL, and enter a title. Pages CMS suggests a lowercase, hyphenated filename. You can edit it before the first save. Leave **Draft** enabled and save. Commentary and a feed summary are optional. Draft source is still visible on GitHub, so use disposable text and omit private details.
-- In **Articles and notes**, set a title, review the suggested filename, write the body, and add images from the media library as needed. Use **Source** mode when editing the imported grad-school posts' HTML figures or custom heading anchors.
+- To test link publishing from an iPhone, open **Links**, create an entry, paste its URL, and enter a title. Pages CMS uses the title to create the filename and default URL. Fill in **Custom URL ending** before publishing only if you want a different URL. Leave **Draft** enabled and save. Commentary and a feed summary are optional. Draft source is still visible on GitHub, so use disposable text and omit private details.
+- In **Articles and notes**, set a title, write the body, and add images from the media library as needed. Use **Source** mode when editing the imported grad-school posts' HTML figures or custom heading anchors.
 - Add tags to articles and links in **Tags**. Each tag has its own page in the Writing archive.
 - In **Projects**, use the short description for the card, select a thumbnail, and set the display order and homepage visibility. Add a text alternative for informative images. Leave alt text blank for decorative project thumbnails.
 
