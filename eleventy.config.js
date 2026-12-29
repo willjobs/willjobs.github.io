@@ -194,8 +194,9 @@ export default function (config) {
   config.addFilter('absoluteUrl', (value) => new URL(value, site.url).href);
   config.addFilter('cleanArticle', cleanArticle);
   config.addFilter('headingLinks', headingLinks);
-  config.addFilter('featuredProjects', (items) => items.filter(({ data }) => data.featured));
-  config.addFilter('recentWriting', (items) => items.slice(0, 4));
+  const homepagePreviewLimit = 5;
+  config.addFilter('featuredProjects', (items) => items.filter(({ data }) => data.featured).slice(0, homepagePreviewLimit));
+  config.addFilter('recentWriting', (items) => items.slice(0, homepagePreviewLimit));
 
   config.addFilter('hasWritingFilters', (views) => views.some((view) => view.path === '/writing/links/'));
   config.addFilter('rssDate', (date) => date.toUTCString());

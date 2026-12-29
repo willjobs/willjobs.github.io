@@ -119,6 +119,8 @@ img { max-inline-size: 100%; block-size: auto; }
   letter-spacing: -.01em;
 }
 
+.home-archive-link { margin-block-start: .75rem; font-size: .875rem; }
+
 .small-link { font-size: .8rem; text-decoration: none; }
 
 .project-list { display: grid; gap: .5rem; }

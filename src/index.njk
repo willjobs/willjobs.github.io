@@ -23,6 +23,7 @@ layout: layouts/base.njk
       {% include "components/project-card.njk" %}
       {% endfor %}
     </ul>
+    <p class="home-archive-link"><a href="/projects/">All projects</a></p>
   </section>
   <section class="home-writing" aria-labelledby="home-writing">
     <h2 class="section-heading" id="home-writing"><a href="/writing/">Writing</a></h2>
@@ -31,5 +32,6 @@ layout: layouts/base.njk
     {% set entryLevel = 3 %}
     {% include "components/entry-list.njk" %}
     {% endif %}
+    <p class="home-archive-link"><a href="/writing/">All writing</a></p>
   </section>
 </div>
