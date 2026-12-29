@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "eleventy --serve",
-    "build": "eleventy"
+    "build": "eleventy",
+    "check": "npm run build && node scripts/check-site.js"
   },
   "engines": {
     "node": ">=22"
@@ -18,5 +19,9 @@
     "markdown-it": "^15.2.2",
     "markdown-it-anchor": "^10.1.1",
     "sanitize-html": "^2.19.0"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.3.3",
+    "saxes": "^6.0.0"
   }
 }
