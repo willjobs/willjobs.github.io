@@ -10,7 +10,7 @@ import { writingSlug } from '../writing-slug.js';
 const output = '_site';
 const origin = new URL(site.url).origin;
 // These paths are served by independent sites on the same domain.
-const separateSites = new Set(['blog', 'dog-classifier', 'lettergeddon',
+const separateSites = new Set(['blog', 'd3-covid', 'dog-classifier', 'evening-atlas', 'lettergeddon',
   'regulations-public-comments', 'tile-theory']);
 const files = new Set(readdirSync(output, { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile())

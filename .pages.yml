@@ -141,6 +141,10 @@ content:
         label: Thumbnail
         type: image
         options: { path: src/images/projects }
+      - name: image_still
+        label: Still thumbnail for reduced motion
+        type: image
+        options: { path: src/images/projects }
       - { name: image_alt, label: Thumbnail alt text, type: string, default: '' }
       - name: order
         label: Display order

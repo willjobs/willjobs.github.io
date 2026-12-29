@@ -1,9 +1,16 @@
 <li class="project-card{% if not project.data.image %} project-card--text{% endif %}">
   {% if project.data.image %}
-  <img src="{{ project.data.image }}" alt="{{ project.data.image_alt }}" width="240" height="160" decoding="async">
+    {% if project.data.image_still %}<picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="{{ project.data.image_still }}">
+    {% endif %}
+    <img src="{{ project.data.image }}" alt="{{ project.data.image_alt }}" width="240" height="160" decoding="async">
+    {% if project.data.image_still %}</picture>{% endif %}
   {% endif %}
   <div class="project-card-copy">
     <h{{ projectLevel or 3 }}><a href="{{ project.data.url }}">{{ project.data.title }}<span class="sr-only"> (external site)</span></a></h{{ projectLevel or 3 }}>
     <p>{{ project.data.description }}</p>
+    {% if project.data.repository %}
+    <p><a class="project-repository" href="{{ project.data.repository }}" target="_blank" rel="noopener">GitHub<span class="sr-only"> repository for {{ project.data.title }} (opens in a new tab)</span></a></p>
+    {% endif %}
   </div>
 </li>

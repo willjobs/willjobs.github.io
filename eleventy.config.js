@@ -38,12 +38,13 @@ function checkSlug(item, used, slug = item.data.slug) {
   used.add(slug);
 }
 
-function checkImage(item) {
-  const { image, image_alt: alt } = item.data;
+function checkImage(item, field = 'image') {
+  const image = item.data[field];
+  const alt = item.data.image_alt;
   if (!image) return;
   if (!/^\/images\/(?:[a-z0-9_-]+\/)*[a-z0-9_.+-]+\.(?:avif|gif|jpe?g|png|webp)$/i.test(image)
     || !existsSync(`src${image}`) || (alt !== undefined && typeof alt !== 'string')) {
-    throw new Error(`${item.inputPath}: image must be a local image and image_alt, if set, must be text`);
+    throw new Error(`${item.inputPath}: ${field} must be a local image and image_alt, if set, must be text`);
   }
 }
 
@@ -55,6 +56,7 @@ function projects(api) {
     requireWebUrl(item.data.url, 'url', item);
     requireText(item.data.description, 'description', item);
     checkImage(item);
+    checkImage(item, 'image_still');
     if (item.data.repository) requireWebUrl(item.data.repository, 'repository', item);
     if (!Number.isInteger(item.data.order) || typeof item.data.featured !== 'boolean') {
       throw new Error(`${item.inputPath}: supply an integer order and a boolean featured value`);

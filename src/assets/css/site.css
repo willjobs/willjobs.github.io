@@ -138,12 +138,13 @@ img { max-inline-size: 100%; block-size: auto; }
 
 .project-card--text { grid-template-columns: minmax(0, 1fr); }
 .project-card:hover { background: var(--color-surface-hover); }
-.project-card img { border-radius: .23rem; aspect-ratio: 3 / 2; object-fit: cover; }
+.project-card img { display: block; border-radius: .23rem; aspect-ratio: 3 / 2; object-fit: cover; }
 .project-card h2, .project-card h3 { font-size: .98rem; line-height: 1.35; }
 .project-card h2 a, .project-card h3 a, .entry h2 a, .entry h3 a { text-decoration: none; }
 .project-card a:hover, .entry a:hover { text-decoration: underline; }
-.project-card a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.project-card a:focus-visible { outline: none; }
+.project-card :is(h2, h3) a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.project-card :is(h2, h3) a:focus-visible { outline: none; }
+.project-repository { position: relative; z-index: 1; }
 .project-card:focus-within { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .project-card-copy { min-inline-size: 0; padding: .1rem .15rem .1rem 0; }
 .project-card p, .entry-summary { color: var(--color-muted); font-size: .86rem; overflow-wrap: anywhere; }
