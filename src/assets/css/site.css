@@ -239,6 +239,13 @@ img { max-inline-size: 100%; block-size: auto; }
 .reading-header > .entry-meta { margin-block-end: .65rem; }
 .reading-summary { margin-block-start: .75rem; color: var(--color-muted); }
 .reading-meta { margin-block-start: .8rem; color: var(--color-muted); font-size: .8rem; }
+.reading-context {
+  margin-block-start: 1rem;
+  padding: .65rem .8rem;
+  border-radius: .35rem;
+  background: var(--color-surface);
+  font-size: .875rem;
+}
 .reading-header { margin-block-end: 1.65rem; }
 
 .article-contents {

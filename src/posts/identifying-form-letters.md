@@ -6,13 +6,14 @@ datePrecision: "year"
 summary: "Training and evaluating models to distinguish form letters from individually written public comments."
 topics: ["Public comments"]
 seriesPart: 5
+context: "I wrote this in 2021 for a course project during my master’s program at UMass Amherst. It’s part 5 of 5, and details about Regulations.gov and its API may have changed since."
 relatedProject: "public-comment-explorer"
 draft: false
 ---
 
 This post details my efforts to build a model to classify public comments from [Regulations.gov](https://www.regulations.gov) as either a "form letter" or not. The models are based on the work conducted in [the last post](/writing/polarity-and-similarity-in-public-comments/), particularly the section on [measuring comment similarity](/writing/polarity-and-similarity-in-public-comments/#similarity). The goal of this work is to build a system that can separate comments written by individuals from groups using pre-written scripts used to swamp the public comment system without adding any new information other than quantity of comments.
 
-[As I discussed in my first post](/writing/public-comments-research/#web), Regulations.gov makes no effort to verify that an individual or organization is who they say they are, does not limit users from making multiple comments, and in fact suports automated submission of batches of comments. For these reasons, a large quantity of comments with the same message is not necessarily meaningful to federal agencies. In addition, as I described, the submission form instructions state that form letters **"do not constitute a 'vote'"** and that **"a single, well-supported comment may carry more weight than a thousand form letters."** Therefore, a way to identify (and ideally, cluster) form letters would be helpful to any agency reviewing a document that receives hundreds or thousands of comments.
+[As I discussed in my first post](/writing/public-comments-research/#web), Regulations.gov makes no effort to verify that an individual or organization is who they say they are, does not limit users from making multiple comments, and in fact supports automated submission of batches of comments. For these reasons, a large quantity of comments with the same message is not necessarily meaningful to federal agencies. In addition, as I described, the submission form instructions state that form letters **"do not constitute a 'vote'"** and that **"a single, well-supported comment may carry more weight than a thousand form letters."** Therefore, a way to identify (and ideally, cluster) form letters would be helpful to any agency reviewing a document that receives hundreds or thousands of comments.
 
 ---
 ## <a id="pipeline"></a>Re-visiting the data pipeline
@@ -23,7 +24,7 @@ This wasn't the only issue, however. I also encountered some non-ASCII character
 
 Finally, I also decided to manually review all comments with fewer than 50 characters. This entailed examining 3,140 comments. Comments were flagged for exclusion from analyses for a variety of reasons, including: an indication they were a "test" comment (e.g., "please ignore. sample test message", "test comment", or just "test"); some version of "N/A"; other ways of identifying "attached" comments (e.g., "(late) joanne richter comment" or "2020fbohud.pdf"); and meaningless text or symbols (e.g., "0930-aa22. 0930-aa22.", "6030", and "abc"). This review turned up another 1,819 comments to remove.
 
-The steps above were in addition to the steps conducted previously, including filtering out comments from document with fewer than 5 comments remaining after these cleaning steps. This latter step removed 206 comments (total) from 75 documents. The final count of comments was 100,240 comments from 1,128 documents, of which 81,733 have no exact duplicates. Altogether, this is a reduction of 2,830 clean, non-duplicate comments from what was being used in the previous analyses.
+The steps above were in addition to the steps conducted previously, including filtering out comments from documents with fewer than 5 comments remaining after these cleaning steps. This latter step removed 206 comments (total) from 75 documents. The final count of comments was 100,240 comments from 1,128 documents, of which 81,733 have no exact duplicates. Altogether, this is a reduction of 2,830 clean, non-duplicate comments from what was being used in the previous analyses.
 
 The updated sampling summary is shown below.
 

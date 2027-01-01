@@ -33,6 +33,7 @@ content:
       - { name: date, label: Date, type: date, required: true }
       - { name: draft, label: Draft, type: boolean, default: true }
       - { name: summary, label: Summary, type: text }
+      - { name: context, label: Context note, type: text, description: Optional note shown above the article, such as when and why an older post was written. }
       - { name: topics, label: Tags, type: string, list: true }
       - name: image
         label: Cover image
