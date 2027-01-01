@@ -8,7 +8,7 @@ layout: layouts/base.njk
   <header class="reading-header">
     <h1>{{ title }}</h1>
     {% if summary %}<p class="reading-summary">{{ summary }}</p>{% endif %}
-    <p class="reading-meta">{{ site.name }} <span aria-hidden="true">·</span> <time datetime="{{ page.date | dateValue(datePrecision) }}">{{ page.date | dateLabel(datePrecision) }}</time>{% if seriesPart %} <span aria-hidden="true">·</span> Public comments, part {{ seriesPart }}{% endif %}</p>
+    <p class="reading-meta">{{ site.name }} <span aria-hidden="true">·</span> <time datetime="{{ page.date | dateValue(datePrecision) }}">{{ page.date | dateLabel(datePrecision) }}</time></p>
     {% if context %}<p class="reading-context">{{ context }}</p>{% endif %}
   </header>
   {% if headings.length >= 4 %}
@@ -30,6 +30,14 @@ layout: layouts/base.njk
     {% endif %}
     {{ body | safe }}
   </div>
+  {% if seriesPart %}
+  <nav class="series-nav" aria-label="Series">
+    {% set previousPost = collections.writing | seriesPost(seriesPart - 1) %}
+    {% set nextPost = collections.writing | seriesPost(seriesPart + 1) %}
+    {% if previousPost %}<a href="{{ previousPost.url }}" rel="prev"><span>← Previous</span> {{ previousPost.data.title }}</a>{% endif %}
+    {% if nextPost %}<a class="series-next" href="{{ nextPost.url }}" rel="next"><span>Next →</span> {{ nextPost.data.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
   <footer class="reading-footer">
     {% include "components/topics.njk" %}
     {% if relatedProject %}

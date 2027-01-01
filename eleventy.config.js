@@ -211,6 +211,7 @@ export default function (config) {
   config.addFilter('featuredProjects', (items) => items.filter(({ data }) => data.featured).slice(0, homepagePreviewLimit));
   config.addFilter('recentWriting', (items) => items.slice(0, homepagePreviewLimit));
 
+  config.addFilter('seriesPost', (items, part) => items.find(({ data }) => data.seriesPart === part));
   config.addFilter('hasWritingFilters', (views) => views.some((view) => view.path === '/writing/links/'));
   config.addFilter('rssDate', (date) => date.toUTCString());
   config.addFilter('rssLink', (value) => {

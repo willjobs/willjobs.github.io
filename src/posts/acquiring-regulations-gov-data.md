@@ -1,5 +1,5 @@
 ---
-title: "Acquiring Data from Regulations.gov"
+title: "Acquiring Data from Regulations.gov (part 2)"
 slug: "acquiring-regulations-gov-data"
 date: "2021-07-19"
 datePrecision: "year"

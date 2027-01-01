@@ -317,6 +317,18 @@ img { max-inline-size: 100%; block-size: auto; }
 .token.string, .token.attr-value { color: var(--code-string); }
 .token.comment { color: var(--code-comment); }
 
+.series-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+  margin-block-start: 2rem;
+  font-size: .9rem;
+}
+.series-nav a { text-decoration: none; }
+.series-nav a:hover { text-decoration: underline; }
+.series-nav span { display: block; color: var(--color-muted); font-size: .8rem; }
+.series-next { grid-column: 2; text-align: end; }
+
 .reading-footer {
   display: flex;
   align-items: baseline;
@@ -336,11 +348,13 @@ img { max-inline-size: 100%; block-size: auto; }
 }
 
 @media (max-width: 25rem) {
+  .series-nav { grid-template-columns: 1fr; }
+  .series-next { grid-column: 1; }
   .project-card p { font-size: .84rem; }
 }
 
 @media print {
-  .site-header, .site-footer, .back-link, .skip-link { display: none; }
+  .series-nav, .site-header, .site-footer, .back-link, .skip-link { display: none; }
   :root, :root[data-theme] {
     color-scheme: light;
     --color-background: #FFFFFF;

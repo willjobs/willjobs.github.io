@@ -1,5 +1,5 @@
 ---
-title: "An investigation of trends in public comments to proposed regulations"
+title: "An investigation of trends in public comments to proposed regulations (part 1)"
 slug: "public-comments-research"
 date: "2021-07-19"
 datePrecision: "year"

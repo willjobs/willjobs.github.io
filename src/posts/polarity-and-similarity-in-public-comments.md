@@ -1,5 +1,5 @@
 ---
-title: "Assessment of Polarity and Similarity in Public Comments"
+title: "Assessment of Polarity and Similarity in Public Comments (part 4)"
 slug: "polarity-and-similarity-in-public-comments"
 date: "2021-07-19"
 datePrecision: "year"
