@@ -6,6 +6,7 @@ datePrecision: "year"
 summary: "How the federal rulemaking comment system works, and what its public record might reveal."
 topics: ["Public comments"]
 seriesPart: 1
+context: "I wrote this in 2021 for a course project during my master’s program at UMass Amherst. It’s part 1 of 5, and details about Regulations.gov and its API may have changed since."
 relatedProject: "public-comment-explorer"
 draft: false
 ---
@@ -24,7 +25,7 @@ When a federal agency proposes a new regulation, it must go through a formal rev
 
 ---
 ## <a id="web"></a>Web interface
-The Regulations.gov website is the central hub for communication of and public comment on proposed and finalized regulations from the various federal agencies (EPA, US Forest Service, USAID, DEA, etc.). The site recently underwent a major redesign, giving it an improved UI, better search experience, and simplified commenting process (see https://beta.regulations.gov/faq?type=site). The new beta website will become the official website on February 18, 2021.
+The Regulations.gov website is the central hub for communication of and public comment on proposed and finalized regulations from the various federal agencies (EPA, US Forest Service, USAID, DEA, etc.). The site recently underwent a major redesign, giving it an improved UI, better search experience, and simplified commenting process (see https://www.regulations.gov/faq?type=site). The new beta website will become the official website on February 18, 2021.
 
 
 | ![comparison of sites](/images/posts/public-comments-research/002_comparison.webp) |
@@ -38,7 +39,7 @@ Information on Regulations.gov can be retrieved via the web browser or via a pub
 
 | ![a docket](/images/posts/public-comments-research/003_docket.webp) |
 |:--:|
-| *[Docket listing](https://beta.regulations.gov/document/FWS-HQ-ES-2020-0102-0001) for a proposed rule.* |
+| *[Docket listing](https://www.regulations.gov/document/FWS-HQ-ES-2020-0102-0001) for a proposed rule.* |
 
 <br>
 
@@ -47,19 +48,19 @@ There may be many public comments associated with a docket, each of which has te
 
 | ![example listing of comment](/images/posts/public-comments-research/004_example_listing.webp) |
 |:--:|
-| *An [example listing](https://beta.regulations.gov/document/FWS-HQ-ES-2020-0102-0001/comment) of comments for one docket.* |
+| *An [example listing](https://www.regulations.gov/document/FWS-HQ-ES-2020-0102-0001/comment) of comments for one docket.* |
 
 <br>
 
 | ![example comment](/images/posts/public-comments-research/005_example_comment.webp) |
 |:--:|
-| *An [example of a comment](https://beta.regulations.gov/comment/FWS-HQ-ES-2020-0102-6515) for one docket.* |
+| *An [example of a comment](https://www.regulations.gov/comment/FWS-HQ-ES-2020-0102-6515) for one docket.* |
 
 <br>
 
 | ![comment submission form](/images/posts/public-comments-research/006_comment_submission.webp) |
 |:--:|
-| *The [public comment submission form](https://beta.regulations.gov/commenton/COLC-2020-0010-0075). This shows the fields available for individuals. Only the first name and last name are required, but there is no verification of identity.* |
+| *The [public comment submission form](https://www.regulations.gov/commenton/COLC-2020-0010-0075). This shows the fields available for individuals. Only the first name and last name are required, but there is no verification of identity.* |
 
 <br>
 
@@ -71,11 +72,11 @@ At the top of the comment submission form, the "Commenter's Checklist" gives adv
 
 <br>
 
-Despite these instructions, it is common to find many identical comments for any given docket item. For example, on one docket item ("Endangered and Threatened Species: Regulations for Interagency Cooperation", [docket FWS-HQ-ES-2020-0102](https://beta.regulations.gov/docket/FWS-HQ-ES-2020-0102)), a quick search showed almost 300 public comments in support of the plan were submitted by members of the "Boone and Crockett Club" with identical or near-identical language (i.e., with a few extra words or an extra paragraph added).
+Despite these instructions, it is common to find many identical comments for any given docket item. For example, on one docket item ("Endangered and Threatened Species: Regulations for Interagency Cooperation", [docket FWS-HQ-ES-2020-0102](https://www.regulations.gov/docket/FWS-HQ-ES-2020-0102)), a quick search showed almost 300 public comments in support of the plan were submitted by members of the "Boone and Crockett Club" with identical or near-identical language (i.e., with a few extra words or an extra paragraph added).
 
 | ![Many identical comments in response to one rule](/images/posts/public-comments-research/008_boone_crockett.webp) |
 |:--:|
-| *There were [almost 300 comments](https://beta.regulations.gov/document/FWS-HQ-ES-2020-0102-0001/comment?filter=boone%20and%20crockett%20club) with identical or near-identical language submitted in response to one proposed rule.* |
+| *There were [almost 300 comments](https://www.regulations.gov/document/FWS-HQ-ES-2020-0102-0001/comment?filter=boone%20and%20crockett%20club) with identical or near-identical language submitted in response to one proposed rule.* |
 
 <br>
 
@@ -90,7 +91,7 @@ Regulations.gov has comments as far back as 1952, but many (most?) of the earlie
 
 | ![earliest comment](/images/posts/public-comments-research/009_earliest_comment.webp) |
 |:--:|
-| *The [earliest comment](https://beta.regulations.gov/comment/OSHA-S777-2006-0953-0464) on Regulations.gov.* |
+| *The [earliest comment](https://www.regulations.gov/comment/OSHA-S777-2006-0953-0464) on Regulations.gov.* |
 
 <br>
 
@@ -99,7 +100,7 @@ Some of these early comments include attachments that are journal articles relat
 
 | ![early typewritten comment](/images/posts/public-comments-research/010_early_typewritten.webp) |
 |:--:|
-| *[Example](https://beta.regulations.gov/comment/OSHA-H020-2006-0928-2141) of an early comment (from 1964) with an attachment containing a journal article related to the proposed regulation.* |
+| *[Example](https://www.regulations.gov/comment/OSHA-H020-2006-0928-2141) of an early comment (from 1964) with an attachment containing a journal article related to the proposed regulation.* |
 
 <br>
 
@@ -107,7 +108,7 @@ Sometime later, comments included typewritten letters attached to the docket. Un
 
 | ![typewritten letter](/images/posts/public-comments-research/011_typewritten.webp) |
 |:--:|
-| *Example of a typewritten letter attached to a [public comment](https://beta.regulations.gov/comment/OSHA-S108A-2006-0686-0199) from 1980.* |
+| *Example of a typewritten letter attached to a [public comment](https://www.regulations.gov/comment/OSHA-S108A-2006-0686-0199) from 1980.* |
 
 <br>
 
@@ -116,7 +117,7 @@ It is not clear exactly when public comments began being transcribed or submitte
 
 | ![plain-text comment](/images/posts/public-comments-research/012_plaintext.webp) |
 |:--:|
-| *[Example](https://beta.regulations.gov/comment/FMCSA-1997-2350-0851) of a plain-text comment from 1999.* |
+| *[Example](https://www.regulations.gov/comment/FMCSA-1997-2350-0851) of a plain-text comment from 1999.* |
 
 <br>
 
@@ -125,7 +126,7 @@ Some comments were submitted as attachments with multiple submitters, e.g., a co
 
 | ![teamsters comment](/images/posts/public-comments-research/014_teamsters.webp) |
 |:--:|
-| *An example of a typewritten letter submitted as a collection of multiple letters from many individuals listed under a single [public comment](https://beta.regulations.gov/comment/FMCSA-2000-7382-0769-0005). All copies of the letter are the same except for the signee.* |
+| *An example of a typewritten letter submitted as a collection of multiple letters from many individuals listed under a single [public comment](https://www.regulations.gov/comment/FMCSA-2000-7382-0769-0005). All copies of the letter are the same except for the signee.* |
 
 <br>
 
@@ -147,7 +148,7 @@ Some comments were submitted as attachments with multiple submitters, e.g., a co
 
 ---
 ## <a id="research"></a>Research questions and ideas
-Given these observations, for this project I will be limiting my work to comments submitted on or after January 1, 2010. This ensures that the vast majority of comments will be submitted online (as opposed to by mail or fax) and helps reduce the size of what could be a vast dataset. If dataset size proves not to be a concern, I could extend the time even further, back to January 1, 2002, which is the first year that a majority of the population of the U.S. had access to the internet according to [the International Telecommunications Union](https://www.itu.int/en/ITU-D/Statistics/Documents/statistics/2020/PercentIndividualsUsingInternet.xlsx) (ITU, 2020). However, if dataset size is indeed an issue, I may need to further restrict my dataset to a smaller set of the most recent years. Given the difficulty of parsing PDFs, images, and other attachments, I will also restrict my dataset to comments for which plain-text content is available. I do not plan on restricting comments based on agency or regulation type.
+Given these observations, for this project I will be limiting my work to comments submitted on or after January 1, 2010. This ensures that the vast majority of comments will be submitted online (as opposed to by mail or fax) and helps reduce the size of what could be a vast dataset. If dataset size proves not to be a concern, I could extend the time even further, back to January 1, 2002, which is the first year that a majority of the population of the U.S. had access to the internet according to [the International Telecommunications Union](https://web.archive.org/web/20210206191432/https://www.itu.int/en/ITU-D/Statistics/Documents/statistics/2020/PercentIndividualsUsingInternet.xlsx) (ITU, 2020). However, if dataset size is indeed an issue, I may need to further restrict my dataset to a smaller set of the most recent years. Given the difficulty of parsing PDFs, images, and other attachments, I will also restrict my dataset to comments for which plain-text content is available. I do not plan on restricting comments based on agency or regulation type.
 
 My broad research interests include the following:
 * How has the total number of comments and average number of comments per docket changed over time?
@@ -172,12 +173,12 @@ I expect there will be many issues to deal with while conducting this research, 
 ## <a id="search"></a>Searching for a publicly available dataset
 Before going to download the dataset myself, it made sense to see if someone else had already done it. I checked [Kaggle](https://www.kaggle.com), [Google Dataset Search]( https://datasetsearch.research.google.com), [Mendeley Data](https://data.mendeley.com), and [Data.gov](https://www.data.gov). Unfortunately, none of these searches turned up an existing dataset.
 
-However, a search on (regular) Google returned a [news article](https://fcw.com/articles/2011/10/05/watchdog-makes-regulations-gov-comments-searchable.aspx) from 2011 describing a 1.5 terabyte dataset from Sunlight Labs of "every current and historic docket." This seemed very promising, so I browsed through the [Influence Explorer](http://www.influenceexplorer.com) website. This proved to be another dead end.
+However, a search on (regular) Google returned a [news article](https://web.archive.org/web/20211128190426/https://fcw.com/articles/2011/10/05/watchdog-makes-regulations-gov-comments-searchable.aspx) from 2011 describing a 1.5 terabyte dataset from Sunlight Labs of "every current and historic docket." This seemed very promising, so I browsed through the [Influence Explorer](https://web.archive.org/web/20210218230740/http://www.influenceexplorer.com/) website. This proved to be another dead end.
 
 
 | ![influence explorer article](/images/posts/public-comments-research/015_article.webp) |
 |:--:|
-| *[Article](https://fcw.com/articles/2011/10/05/watchdog-makes-regulations-gov-comments-searchable.aspx) documenting the creation go the Influence Explorer.* |
+| *[Article](https://web.archive.org/web/20211128190426/https://fcw.com/articles/2011/10/05/watchdog-makes-regulations-gov-comments-searchable.aspx) documenting the creation go the Influence Explorer.* |
 
 <br>
 
@@ -219,8 +220,8 @@ Given the lack of a current or recent dataset of public comments on the internet
 ## <a id="references"></a>References
 * Balla, S. J., Beck, A. R., Meehan, E., & Prasad, A. (2020). Lost in the flood?: Agency responsiveness to mass comment campaigns in administrative rulemaking. *Regulation & Governance*. doi:10.1111/rego.12318.
 * Carey, M. P. (2013). *The Federal Rulemaking Process: An Overview* (CRS Report No. RL32240). Retrieved from Congressional Research Service website: https://crsreports.congress.gov/product/pdf/RL/RL32240.
-* ITU. (2020). Percentage of Individuals using the Internet. Retrieved February 12, 2021, from https://www.itu.int/en/ITU-D/Statistics/Documents/statistics/2020/PercentIndividualsUsingInternet.xlsx.
-* Lipowicz, A. (2011). Watchdog group makes Regulations.gov comments more searchable. Retrieved from https://fcw.com/articles/2011/10/05/watchdog-makes-regulations-gov-comments-searchable.aspx.
+* ITU. (2020). Percentage of Individuals using the Internet. Retrieved February 12, 2021, from https://web.archive.org/web/20210206191432/https://www.itu.int/en/ITU-D/Statistics/Documents/statistics/2020/PercentIndividualsUsingInternet.xlsx.
+* Lipowicz, A. (2011). Watchdog group makes Regulations.gov comments more searchable. Retrieved from https://web.archive.org/web/20211128190426/https://fcw.com/articles/2011/10/05/watchdog-makes-regulations-gov-comments-searchable.aspx.
 * Shulman, S. W. (2007). Whither deliberation? Mass e-mail campaigns and U.S. Regulatory Rulemaking. *Journal of E-Government*, 3(3), 41-64. doi:10.1300/j399v03n03_03.
 * Weiss, M. (2019). Deepfake Bot Submissions to Federal Public Comment Websites Cannot Be Distinguished from Human Submissions. *Technology Science*. https://techscience.org/a/2019121801/.
 * Willis, D. (2016, December 8). Sunlight Labs Takeover Update. Retrieved February 12, 2021, from https://www.propublica.org/nerds/sunlight-labs-takeover-update.

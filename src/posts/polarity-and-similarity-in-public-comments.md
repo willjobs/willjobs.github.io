@@ -6,6 +6,7 @@ datePrecision: "year"
 summary: "Using sentiment dictionaries and similarity measures to examine how public comments differ."
 topics: ["Public comments"]
 seriesPart: 4
+context: "I wrote this in 2021 for a course project during my master’s program at UMass Amherst. It’s part 4 of 5, and details about Regulations.gov and its API may have changed since."
 relatedProject: "public-comment-explorer"
 draft: false
 ---

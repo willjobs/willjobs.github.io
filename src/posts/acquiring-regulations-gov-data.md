@@ -6,6 +6,7 @@ datePrecision: "year"
 summary: "Collecting a decade of comments from Regulations.gov and working around the API’s limitations."
 topics: ["Public comments"]
 seriesPart: 2
+context: "I wrote this in 2021 for a course project during my master’s program at UMass Amherst. It’s part 2 of 5, and details about Regulations.gov and its API may have changed since."
 relatedProject: "public-comment-explorer"
 draft: false
 ---
@@ -19,7 +20,7 @@ In the [last blog post](/writing/public-comments-research/) I described my searc
 
 | ![GitHub discussion](/images/posts/acquiring-regulations-gov-data/jobs-02-001-github.webp) |
 |:--:|
-| *Discussion [on GitHub](https://github.com/sunlightlabs/regulations-scraper/issues/1#issuecomment-785509146) about whether [the dataset](https://fcw.com/articles/2011/10/05/watchdog-makes-regulations-gov-comments-searchable.aspx) still exists.* |
+| *Discussion [on GitHub](https://github.com/sunlightlabs/regulations-scraper/issues/1#issuecomment-785509146) about whether [the dataset](https://web.archive.org/web/20211128190426/https://fcw.com/articles/2011/10/05/watchdog-makes-regulations-gov-comments-searchable.aspx) still exists.* |
 
 <br>
 

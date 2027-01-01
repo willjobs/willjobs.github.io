@@ -6,6 +6,7 @@ datePrecision: "year"
 summary: "A closer look at comment lengths, duplicates, frequent submitters, and what people wrote about."
 topics: ["Public comments"]
 seriesPart: 3
+context: "I wrote this in 2021 for a course project during my master’s program at UMass Amherst. It’s part 3 of 5, and details about Regulations.gov and its API may have changed since."
 relatedProject: "public-comment-explorer"
 draft: false
 ---

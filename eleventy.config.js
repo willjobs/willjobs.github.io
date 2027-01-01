@@ -1,6 +1,7 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { parseDocument, DomUtils } from 'htmlparser2';
 import markdownIt from 'markdown-it';
+import { imageSize } from 'image-size';
 import anchor from 'markdown-it-anchor';
 import sanitizeHtml from 'sanitize-html';
 import syntaxHighlight from '@11ty/eleventy-plugin-syntaxhighlight';
@@ -104,6 +105,18 @@ const articleAttributes = {
   ol: ['start'],
 };
 
+// Reserve space for local images. An explicit width keeps the image's proportions.
+function imageDimensions({ src = '', width }) {
+  const file = `src${src}`;
+  if (!src.startsWith('/images/') || !existsSync(file)) return {};
+  const size = imageSize(readFileSync(file));
+  const displayWidth = Number(width) || size.width;
+  return {
+    width: String(displayWidth),
+    height: String(Math.round(displayWidth * size.height / size.width)),
+  };
+}
+
 function cleanArticle(html) {
   return sanitizeHtml(html, {
     allowedTags: articleTags,
@@ -114,7 +127,7 @@ function cleanArticle(html) {
     transformTags: {
       img: (tagName, attribs) => ({
         tagName,
-        attribs: { alt: '', ...attribs, loading: 'lazy', decoding: 'async' },
+        attribs: { alt: '', ...attribs, ...imageDimensions(attribs), loading: 'lazy', decoding: 'async' },
       }),
       th: (tagName, attribs) => ({ tagName, attribs: { scope: 'col', ...attribs } }),
     },
@@ -207,12 +220,13 @@ export default function (config) {
     return `<a href="${href}">Original at ${url.hostname}</a>`;
   });
 
-  for (const file of ['CNAME', 'favicon.ico', 'dog.ico', 'dogs.html', 'covid.html',
-    'chappy.html', 'googleb0a888569cfc8cac.html', 'dependencies']) {
+  for (const file of ['CNAME', 'favicon.ico', 'dog.ico', 'covid.html',
+    'googleb0a888569cfc8cac.html', 'dependencies']) {
     config.addPassthroughCopy(file);
   }
   config.addPassthroughCopy('src/assets');
   config.addPassthroughCopy('src/images');
+  config.addPassthroughCopy('src/files');
   config.addPassthroughCopy({ 'src/resume/index.html': 'resume/index.html' });
   config.ignores.add('src/resume/index.html');
 

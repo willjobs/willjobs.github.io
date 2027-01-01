@@ -21,6 +21,7 @@
     "sanitize-html": "^2.19.0"
   },
   "devDependencies": {
+    "image-size": "^2.4.0",
     "js-yaml": "^4.3.3",
     "saxes": "^6.0.0"
   }
