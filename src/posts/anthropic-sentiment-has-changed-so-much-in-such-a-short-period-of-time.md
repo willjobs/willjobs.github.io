@@ -2,7 +2,7 @@
 title: Anthropic sentiment has changed so much in such a short period of time
 type: article
 date: 2027-01-01
-draft: true
+draft: false
 summary: Anthropic's missteps and posture have soured developer feelings quickly
 topics:
   - ai
@@ -23,5 +23,7 @@ One more thing: I was curious to look back to see how sentiment at Anthropic has
 
 - Anthropic sentiment *has* fallen a lot since the start of 2026, but that isn't unique to them; it happened to OpenAI, too
 - But, the discussion volume around Anthropic has gone up significantly
+
+![](/images/posts/20270101-anthropic/sentiment-and-volume.png)
 
 So, not quite what I expected to see when you put it in the context with OpenAI. Still, all this news seems pretty bad for Anthropic.
