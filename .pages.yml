@@ -21,36 +21,39 @@ content:
         sort: date
         order: desc
     fields:
-      - { name: title, label: Title, type: string, required: true }
+      - { name: title, label: Title, type: string, required: true, description: The headline readers see on the post and in Writing. }
+      - name: body
+        label: Article body
+        type: rich-text
+        description: Write the full article or note here. Use the image button to insert an image at the cursor.
+        options: { path: src/images/posts }
       - name: type
         label: Type
         type: select
         default: article
+        description: Choose the label readers see in Writing. Use Note for a shorter post.
         options:
           values:
             - { value: article, label: Article }
             - { value: note, label: Note }
-      - { name: date, label: Date, type: date, required: true }
-      - { name: draft, label: Draft, type: boolean, default: true }
-      - { name: summary, label: Summary, type: text }
-      - { name: context, label: Context note, type: text, description: Optional note shown above the article, such as when and why an older post was written. }
-      - { name: topics, label: Tags, type: string, list: true }
+      - { name: date, label: Date, type: date, required: true, description: The publication date shown to readers. Newer posts appear first in Writing. }
+      - { name: draft, label: Draft, type: boolean, default: true, description: Keep this on while editing. Turn it off to publish when you save to the live branch. }
+      - { name: summary, label: Article preview, type: text, description: Optional one- or two-sentence preview shown below the title and used in Writing and RSS. }
+      - { name: context, label: Context note, type: text, description: "Optional background shown above the article body. For example, explain when and why an older piece was originally written. Leave blank for most posts." }
+      - { name: topics, label: Tags, type: string, list: true, description: "Add topics one at a time. Readers can follow a tag to find related posts and links." }
       - name: image
         label: Cover image
         type: image
+        description: Optional image displayed before the article body.
         options: { path: src/images/posts }
-      - { name: image_alt, label: Cover image alt text, type: string, default: '' }
-      - { name: image_caption, label: Cover image caption, type: string }
+      - { name: image_alt, label: Cover image alt text, type: string, default: '', description: Describe what readers need to know about the cover image. Leave blank if it is decorative. }
+      - { name: image_caption, label: Cover image caption, type: string, description: Optional caption or image credit displayed beneath the cover. }
       - name: relatedProject
         label: Related project slug
         type: string
-        description: Enter the slug of an existing project to link to it at the end of the article.
+        description: "Optional. Enter a project's slug, such as public-comment-explorer, to link to it at the end of the post."
       - { name: datePrecision, type: string, hidden: true }
       - { name: seriesPart, type: number, hidden: true }
-      - name: body
-        label: Article
-        type: rich-text
-        options: { path: src/images/posts }
       - name: slug
         label: Custom URL ending (optional)
         type: string
@@ -78,20 +81,22 @@ content:
         label: Link URL
         type: string
         required: true
+        description: The original page readers open when they click the headline in Writing.
         pattern:
           regex: '^https?://[^\s/]+\S*$'
           message: Enter a URL that starts with http:// or https://.
-      - { name: title, label: Title, type: string, required: true }
-      - { name: date, label: Date, type: date, required: true }
-      - { name: draft, label: Draft, type: boolean, default: true }
-      - { name: source, label: Source name, type: string }
-      - { name: summary, label: Feed summary, type: text }
-      - { name: topics, label: Tags, type: string, list: true }
-      - { name: type, type: string, hidden: true, default: link }
+      - { name: title, label: Title, type: string, required: true, description: "Your headline for this entry. You can reuse the original page's title." }
       - name: body
         label: Commentary
         type: rich-text
+        description: Write your own take here. Readers see it on the link entry’s permalink on your site.
         options: { path: src/images/posts }
+      - { name: date, label: Date, type: date, required: true, description: "The date you share the link. Newer entries appear first in Writing." }
+      - { name: draft, label: Draft, type: boolean, default: true, description: Keep this on while editing. Turn it off to publish when you save to the live branch. }
+      - { name: summary, label: Link preview, type: text, description: Optional short blurb shown in Writing and RSS. It can summarize the linked piece or say why you recommend it. }
+      - { name: source, label: Source name, type: string, description: Optional name of the publication or website shown on the permalink. The domain is filled in from the URL. }
+      - { name: topics, label: Tags, type: string, list: true, description: "Add topics one at a time. Readers can follow a tag to find related posts and links." }
+      - { name: type, type: string, hidden: true, default: link }
       - name: slug
         label: Custom URL ending (optional)
         type: string
@@ -115,45 +120,53 @@ content:
         sort: order
         order: asc
     fields:
-      - { name: title, label: Title, type: string, required: true }
-      - name: slug
-        label: Slug
-        type: string
-        required: true
-        description: Use lowercase letters, numbers, and hyphens. Keep this value for existing projects.
-        pattern:
-          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
-          message: Use lowercase letters, numbers, and single hyphens between words.
+      - { name: title, label: Title, type: string, required: true, description: The project name shown on its card. }
       - name: url
         label: Live project URL
         type: string
         required: true
+        description: Where readers go when they click the card. Use the live site or a package page such as PyPI.
         pattern:
           regex: '^https?://[^\s/]+\S*$'
           message: Enter a URL that starts with http:// or https://.
-      - { name: description, label: Short description, type: text, required: true }
+      - { name: description, label: Short description, type: text, required: true, description: A brief description of what the project does. It appears below the title on the card. }
       - name: repository
         label: Repository URL
         type: string
+        description: Optional. Add a GitHub URL to show a GitHub link below the card description.
         pattern:
           regex: '^https?://[^\s/]+\S*$'
           message: Enter a URL that starts with http:// or https://.
       - name: image
         label: Thumbnail
         type: image
+        description: Optional preview on the card. A 3 by 2 image fits without cropping.
         options: { path: src/images/projects }
       - name: image_still
         label: Still thumbnail for reduced motion
         type: image
+        description: If the thumbnail is animated, add a matching still for readers who prefer reduced motion.
         options: { path: src/images/projects }
-      - { name: image_alt, label: Thumbnail alt text, type: string, default: '' }
+      - { name: image_alt, label: Thumbnail alt text, type: string, default: '', description: Describe any important information conveyed by the thumbnail. Leave blank for decorative logos or artwork. }
       - name: order
         label: Display order
         type: number
         required: true
         default: 60
-        description: Use a whole number. Lower numbers appear first.
-      - { name: featured, label: Show on homepage, type: boolean, default: true }
+        description: Use a whole number. Lower numbers appear first on the Projects page and in the homepage preview.
+      - name: featured
+        label: Eligible for homepage
+        type: boolean
+        default: true
+        description: The homepage shows the first five eligible projects in display order. All projects appear on the Projects page.
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        description: "The project ID used for its filename and links from articles. Use lowercase letters, numbers, and hyphens. Keep it the same for existing projects."
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Use lowercase letters, numbers, and single hyphens between words.
       - name: body
         label: Project notes
         type: rich-text
